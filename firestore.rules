@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      function serverOnly() {
+        return ['recipient', 'recipients', 'alertDate', 'alertSent', 'lastRequestAt', 'lastAlertDate', 'checkinMailDate', 'pushGoneAt'];
+      }
+      function validEmails() {
+        return !('emails' in request.resource.data)
+          || (request.resource.data.emails is list && request.resource.data.emails.size() <= 3);
+      }
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(serverOnly())
+        && validEmails();
+      allow update: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(serverOnly())
+        && validEmails();
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
