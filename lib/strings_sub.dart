@@ -1,6 +1,8 @@
 // v5: texter för prenumerationen.
 const Map<String, Map<String, String>> subStrings = {
   'en': {
+    "update_ready": "A new version of FEEL/FINE has been downloaded.",
+    "update_restart": "Restart",
     "sub_title": "Subscription",
     "sub_open": "Subscription",
     "sub_free_until": "The app is free until {date}.",
@@ -29,6 +31,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Monitoring is paused. Your recipients do not receive any warnings.",
   },
   'sv': {
+    "update_ready": "En ny version av FEEL/FINE är nedladdad.",
+    "update_restart": "Starta om",
     "sub_title": "Prenumeration",
     "sub_open": "Prenumeration",
     "sub_free_until": "Appen är gratis till och med {date}.",
@@ -57,6 +61,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Bevakningen är pausad. Dina mottagare får inga varningar.",
   },
   'fr': {
+    "update_ready": "Une nouvelle version de FEEL/FINE a été téléchargée.",
+    "update_restart": "Redémarrer",
     "sub_title": "Abonnement",
     "sub_open": "Abonnement",
     "sub_free_until": "L'application est gratuite jusqu'au {date}.",
@@ -85,6 +91,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "La surveillance est suspendue. Vos destinataires ne reçoivent aucune alerte.",
   },
   'es': {
+    "update_ready": "Se ha descargado una nueva versión de FEEL/FINE.",
+    "update_restart": "Reiniciar",
     "sub_title": "Suscripción",
     "sub_open": "Suscripción",
     "sub_free_until": "La aplicación es gratuita hasta el {date}.",
@@ -113,6 +121,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "La supervisión está pausada. Tus destinatarios no reciben avisos.",
   },
   'de': {
+    "update_ready": "Eine neue Version von FEEL/FINE wurde heruntergeladen.",
+    "update_restart": "Neu starten",
     "sub_title": "Abo",
     "sub_open": "Abo",
     "sub_free_until": "Die App ist bis einschließlich {date} kostenlos.",
@@ -141,6 +151,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Die Überwachung ist pausiert. Deine Empfänger erhalten keine Warnungen.",
   },
   'pl': {
+    "update_ready": "Pobrano nową wersję FEEL/FINE.",
+    "update_restart": "Uruchom ponownie",
     "sub_title": "Subskrypcja",
     "sub_open": "Subskrypcja",
     "sub_free_until": "Aplikacja jest bezpłatna do {date}.",
@@ -169,6 +181,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Monitorowanie jest wstrzymane. Twoi odbiorcy nie otrzymują alertów.",
   },
   'da': {
+    "update_ready": "En ny version af FEEL/FINE er downloadet.",
+    "update_restart": "Genstart",
     "sub_title": "Abonnement",
     "sub_open": "Abonnement",
     "sub_free_until": "Appen er gratis til og med {date}.",
@@ -197,6 +211,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Overvågningen er sat på pause. Dine modtagere får ingen advarsler.",
   },
   'no': {
+    "update_ready": "En ny versjon av FEEL/FINE er lastet ned.",
+    "update_restart": "Start på nytt",
     "sub_title": "Abonnement",
     "sub_open": "Abonnement",
     "sub_free_until": "Appen er gratis til og med {date}.",
@@ -225,6 +241,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Overvåkingen er satt på pause. Mottakerne dine får ingen varsler.",
   },
   'fi': {
+    "update_ready": "FEEL/FINE-sovelluksen uusi versio on ladattu.",
+    "update_restart": "Käynnistä uudelleen",
     "sub_title": "Tilaus",
     "sub_open": "Tilaus",
     "sub_free_until": "Sovellus on ilmainen {date} asti.",
@@ -253,6 +271,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Seuranta on keskeytetty. Vastaanottajasi eivät saa varoituksia.",
   },
   'pt': {
+    "update_ready": "Foi transferida uma nova versão do FEEL/FINE.",
+    "update_restart": "Reiniciar",
     "sub_title": "Subscrição",
     "sub_open": "Subscrição",
     "sub_free_until": "A aplicação é gratuita até {date}.",
@@ -281,6 +301,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "A monitorização está pausada. Os seus destinatários não recebem alertas.",
   },
   'it': {
+    "update_ready": "È stata scaricata una nuova versione di FEEL/FINE.",
+    "update_restart": "Riavvia",
     "sub_title": "Abbonamento",
     "sub_open": "Abbonamento",
     "sub_free_until": "L'app è gratuita fino al {date}.",
@@ -309,6 +331,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Il monitoraggio è sospeso. I tuoi destinatari non ricevono avvisi.",
   },
   'uk': {
+    "update_ready": "Завантажено нову версію FEEL/FINE.",
+    "update_restart": "Перезапустити",
     "sub_title": "Підписка",
     "sub_open": "Підписка",
     "sub_free_until": "Застосунок безкоштовний до {date} включно.",
@@ -337,6 +361,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Нагляд призупинено. Ваші отримувачі не отримують попереджень.",
   },
   'ja': {
+    "update_ready": "FEEL/FINE の新しいバージョンをダウンロードしました。",
+    "update_restart": "再起動",
     "sub_title": "サブスクリプション",
     "sub_open": "サブスクリプション",
     "sub_free_until": "{date} まで無料でご利用いただけます。",
@@ -365,6 +391,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "見守りは一時停止中です。受信者には警告が届きません。",
   },
   'zh': {
+    "update_ready": "FEEL/FINE 新版本已下载。",
+    "update_restart": "重新启动",
     "sub_title": "订阅",
     "sub_open": "订阅",
     "sub_free_until": "本应用在 {date}（含）之前免费。",
@@ -393,6 +421,8 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "守护已暂停。你的接收人不会收到警告。",
   },
   'zh-TW': {
+    "update_ready": "FEEL/FINE 新版本已下載。",
+    "update_restart": "重新啟動",
     "sub_title": "訂閱",
     "sub_open": "訂閱",
     "sub_free_until": "本應用程式在 {date}（含）之前免費。",

@@ -14,6 +14,7 @@ import 'strings_extra.dart';
 import 'strings_v2.dart';
 import 'strings_sub.dart';
 import 'subscription.dart';
+import 'app_update.dart';
 
 const appName = 'FEEL/FINE';
 
@@ -66,6 +67,10 @@ Locale localeFor(String c) {
 }
 
 final ValueNotifier<String> appLang = ValueNotifier<String>(detectLang());
+
+// Används för meddelanden som inte hör till en viss skärm (t.ex. uppdateringar).
+final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+    GlobalKey<ScaffoldMessengerState>();
 
 String tr(String key, [Map<String, String> args = const {}]) {
   final l = appLang.value;
@@ -478,6 +483,7 @@ class FeelFineApp extends StatelessWidget {
       valueListenable: appLang,
       builder: (context, lang, _) => MaterialApp(
         title: appName,
+        scaffoldMessengerKey: scaffoldMessengerKey,
         locale: localeFor(lang),
         supportedLocales: [for (final c in supportedLangs) localeFor(c)],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -519,6 +525,8 @@ class _StartupGateState extends State<StartupGate> {
             ),
           );
         }
+        // v6: fråga Google Play om det finns en nyare version.
+        WidgetsBinding.instance.addPostFrameCallback((_) => checkForAppUpdate());
         return const AuthGate();
       },
     );
