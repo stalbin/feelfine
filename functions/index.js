@@ -638,6 +638,7 @@ exports.notifyCheckin = onCall(
         return;
       }
       u = snap.data();
+      if (isPaused(u, now)) return;
       const offset = u.utcOffsetMinutes ?? 0;
       const local = new Date(now + offset * 60000);
       const today = `${local.getUTCFullYear()}-${pad(local.getUTCMonth() + 1)}-${pad(local.getUTCDate())}`;
@@ -878,6 +879,7 @@ exports.checkMissedCheckins = onSchedule(
 
     for (const doc of snapshot.docs) {
       const u = doc.data();
+      if (isPaused(u, now)) continue;
       const emails = getEmails(u);
       if (emails.length === 0) continue;
 
@@ -953,6 +955,7 @@ exports.sendReminders = onSchedule(
         // en ny token finns igen: appen är installerad på nytt
         await doc.ref.update({ pushGoneAt: FieldValue.delete() }).catch(() => {});
       }
+      if (isPaused(u, now)) continue;
 
       const offset = u.utcOffsetMinutes ?? 0;
       const local = new Date(now + offset * 60000);
@@ -1005,3 +1008,423 @@ exports.sendReminders = onSchedule(
           }
         }
       );
+
+// ---------------------------------------------------------------
+// v5: prenumeration. Gratis i sex månader från första start av den
+// här versionen, sedan €1 per år via Google Play.
+//   ok    – gratisperiod eller betald prenumeration gäller
+//   grace – har gått ut: varningar skickas i 30 dagar till
+//   idle  – bevakningen är pausad, inga varningar eller påminnelser
+//   radering efter 12 månader som pausad
+// ---------------------------------------------------------------
+const { onMessagePublished } = require("firebase-functions/v2/pubsub");
+const { GoogleAuth } = require("google-auth-library");
+{
+  const S = require("./texts_sub");
+  for (const l of Object.keys(S)) T[l] = Object.assign({}, T[l] || {}, S[l]);
+}
+
+const PACKAGE_NAME = "frl.albinsson.feelfine";
+const SUB_ID = "feelfine_yearly";
+const RTDN_TOPIC = "play-billing";
+const FREE_MONTHS = 6;
+const GRACE_DAYS = 30;
+const DELETE_DAYS = 365;
+
+function addMonths(ms, n) {
+  const d = new Date(ms);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + n);
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, last));
+  return d.getTime();
+}
+
+function paidUntil(u) {
+  const s = u.sub;
+  if (!s || !s.expiry) return 0;
+  if (String(s.state || "").startsWith("SUBSCRIPTION_STATE_PENDING")) return 0;
+  return s.expiry;
+}
+
+// Räknar ut fasen. Konton utan gratisperiod (inte initierade än) räknas som ok.
+function accessOf(u, now) {
+  if (!u.freeUntil) return { phase: "ok", until: 0 };
+  const until = Math.max(u.freeUntil, paidUntil(u));
+  const pauseAt = until + GRACE_DAYS * DAY_MS;
+  const deleteAt = pauseAt + DELETE_DAYS * DAY_MS;
+  let phase = "ok";
+  if (now >= deleteAt) phase = "delete";
+  else if (now >= pauseAt) phase = "idle";
+  else if (now >= until) phase = "grace";
+  return { phase, until, pauseAt, deleteAt };
+}
+
+function isPaused(u, now) {
+  const p = accessOf(u, now).phase;
+  return p === "idle" || p === "delete";
+}
+
+function dateFor(u, ms) {
+  return localDateString(u, ms);
+}
+
+function confirmedRecipients(u) {
+  const entries = getEntries(u);
+  return getEmails(u).filter((email) =>
+    entries.some((x) => x.email === email && x.status === "confirmed")
+  );
+}
+
+async function sendMail(getTransporter, to, subject, text) {
+  try {
+    await getTransporter().sendMail({ from: SMTP_FROM.value().trim(), to, subject, text });
+    return true;
+  } catch (err) {
+    console.error("Could not send subscription mail", err);
+    return false;
+  }
+}
+
+async function pushOwner(u, body) {
+  const tokens = Array.isArray(u.fcmTokens) ? u.fcmTokens.filter((t) => typeof t === "string" && t) : [];
+  if (tokens.length === 0) return;
+  try {
+    await getMessaging().sendEachForMulticast({
+      tokens,
+      notification: { title: APP, body },
+      android: { priority: "high" },
+    });
+  } catch (err) {
+    console.error("Could not send subscription push", err);
+  }
+}
+
+// Ger gratisperioden till konton som saknar den. Returnerar true om något sattes.
+// Gratisperioden sparas också i trials/{uid}, så att den inte börjar om
+// om användarens dokument raderas och skapas på nytt.
+async function ensureFreePeriod(ref, now) {
+  const db = getFirestore();
+  const trialRef = db.collection("trials").doc(ref.id);
+  let set = false;
+  await db.runTransaction(async (t) => {
+    set = false;
+    const snap = await t.get(ref);
+    const trial = await t.get(trialRef);
+    if (!snap.exists || snap.data().freeUntil) return;
+    const freeStart = trial.exists ? trial.data().freeStart : now;
+    const freeUntil = trial.exists ? trial.data().freeUntil : addMonths(now, FREE_MONTHS);
+    if (!trial.exists) t.set(trialRef, { freeStart, freeUntil });
+    t.set(ref, { freeStart, freeUntil }, { merge: true });
+    set = true;
+  });
+  return set;
+}
+
+async function removeSubscriptionRecords(uid) {
+  const db = getFirestore();
+  await db.collection("trials").doc(uid).delete().catch(() => {});
+  const keys = await db.collection("subTokens").where("uid", "==", uid).get();
+  for (const k of keys.docs) await k.ref.delete().catch(() => {});
+}
+
+// Byter fas och skickar mejl och notiser. Fasen sparas innan något skickas,
+// så att samma mejl inte går ut två gånger.
+async function processSubscription(uid, getTransporter, now) {
+  const db = getFirestore();
+  const ref = db.collection("users").doc(uid);
+  let u = null;
+  let acc = null;
+  let action = null;
+  await db.runTransaction(async (t) => {
+    action = null;
+    const snap = await t.get(ref);
+    if (!snap.exists) return;
+    u = snap.data();
+    if (!u.freeUntil) return;
+    acc = accessOf(u, now);
+    const prev = (u.subFlow && u.subFlow.phase) || "ok";
+    if (acc.phase === "delete") {
+      action = "delete";
+    } else if (acc.phase === prev) {
+      return;
+    } else if (acc.phase === "ok") {
+      action = "again";
+    } else if (acc.phase === "grace") {
+      action = prev === "ok" ? "grace" : "again";
+    } else if (acc.phase === "idle") {
+      action = "idle";
+    }
+    if (action !== "delete") {
+      t.set(ref, { subFlow: { phase: acc.phase, changedAt: now } }, { merge: true });
+    }
+  });
+  if (!action) return null;
+
+  const lang = normLang(u.lang);
+  const tx = T[lang] && T[lang].sub_graceOwnerSubject ? T[lang] : T.en;
+  const owner = await getSenderEmail(uid);
+  const recips = confirmedRecipients(u);
+  const pauseDate = dateFor(u, acc.pauseAt - DAY_MS);
+  const deleteDate = dateFor(u, acc.deleteAt);
+
+  if (action === "grace") {
+    if (owner !== "-") {
+      await sendMail(getTransporter, owner, tx.sub_graceOwnerSubject(), withNote(tx, tx.sub_graceOwnerBody(owner, pauseDate)));
+    }
+    for (const email of recips) {
+      await sendMail(getTransporter, email, tx.sub_graceRecipSubject(owner), withNote(tx, tx.sub_graceRecipBody(owner, pauseDate)));
+    }
+    await pushOwner(u, tx.sub_pushGrace(owner, pauseDate));
+  } else if (action === "idle") {
+    if (owner !== "-") {
+      await sendMail(getTransporter, owner, tx.sub_idleOwnerSubject(), withNote(tx, tx.sub_idleOwnerBody(owner, deleteDate)));
+    }
+    for (const email of recips) {
+      await sendMail(getTransporter, email, tx.sub_idleRecipSubject(owner), withNote(tx, tx.sub_idleRecipBody(owner)));
+    }
+    await pushOwner(u, tx.sub_pushIdle());
+  } else if (action === "again") {
+    for (const email of recips) {
+      await sendMail(getTransporter, email, tx.sub_againRecipSubject(owner), withNote(tx, tx.sub_againRecipBody(owner)));
+    }
+  } else if (action === "delete") {
+    if (owner !== "-") {
+      await sendMail(getTransporter, owner, tx.sub_deletedOwnerSubject(), withNote(tx, tx.sub_deletedOwnerBody(owner)));
+    }
+    await ref.delete();
+    await removeSubscriptionRecords(uid);
+    try {
+      await getAuth().deleteUser(uid);
+    } catch (err) {
+      if (err.code !== "auth/user-not-found") console.error("Could not delete auth user", uid, err);
+    }
+    console.log("Deleted account after 12 months paused", uid);
+  }
+  console.log("Subscription phase", action, "for user", uid);
+  return action;
+}
+
+// Push-notiser i telefonen efter en månad och fem månader av gratisperioden.
+// Varje notis skickas en gång; markeringen sparas innan den skickas.
+async function sendTrialPush(uid, now) {
+  const db = getFirestore();
+  const ref = db.collection("users").doc(uid);
+  let u = null;
+  let kind = null;
+  await db.runTransaction(async (t) => {
+    kind = null;
+    const snap = await t.get(ref);
+    if (!snap.exists) return;
+    u = snap.data();
+    if (!u.freeStart || !u.freeUntil || now >= u.freeUntil || paidUntil(u) > now) return;
+    if (!hasTokens(u)) return;
+    const done = u.subPush || {};
+    if (!done.m5 && now >= addMonths(u.freeUntil, -1)) kind = "m5";
+    else if (!done.m1 && !done.m5 && now >= addMonths(u.freeStart, 1)) kind = "m1";
+    if (!kind) return;
+    const mark = kind === "m5" ? { m1: true, m5: true } : { m1: true };
+    t.set(ref, { subPush: Object.assign({}, done, mark) }, { merge: true });
+  });
+  if (!kind) return;
+  const tx = T[normLang(u.lang)] && T[normLang(u.lang)].sub_pushMonth1 ? T[normLang(u.lang)] : T.en;
+  const body = kind === "m5"
+    ? tx.sub_pushMonth5("", dateFor(u, u.freeUntil))
+    : tx.sub_pushMonth1("", dateFor(u, u.freeUntil - DAY_MS));
+  await pushOwner(u, body);
+  console.log("Trial push", kind, "sent for user", uid);
+}
+
+// ---- Google Play Developer API ----
+const playAuth = new GoogleAuth({ scopes: ["https://www.googleapis.com/auth/androidpublisher"] });
+
+async function fetchPlaySubscription(token) {
+  const client = await playAuth.getClient();
+  const url =
+    "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" +
+    `${PACKAGE_NAME}/purchases/subscriptionsv2/tokens/${encodeURIComponent(token)}`;
+  const res = await client.request({ url });
+  return res.data || {};
+}
+
+function subFromPlay(d, token, now) {
+  let expiry = 0;
+  let autoRenew = false;
+  let productId = "";
+  for (const it of Array.isArray(d.lineItems) ? d.lineItems : []) {
+    const e = Date.parse(it.expiryTime || "") || 0;
+    if (e >= expiry) {
+      expiry = e;
+      autoRenew = !!(it.autoRenewingPlan && it.autoRenewingPlan.autoRenewEnabled);
+      productId = it.productId || "";
+    }
+  }
+  return { token, state: d.subscriptionState || "", expiry, autoRenew, productId, checkedAt: now };
+}
+
+function tokenKey(token) {
+  return crypto.createHash("sha256").update(token).digest("hex");
+}
+
+// Hämtar köpet från Google Play och sparar det på rätt konto.
+// expectUid sätts när appen anropar; annars tas kontot från köpet.
+async function syncPurchase(token, expectUid, now) {
+  const d = await fetchPlaySubscription(token);
+  const sub = subFromPlay(d, token, now);
+  if (sub.productId && sub.productId !== SUB_ID) throw new Error("wrong-product");
+  const db = getFirestore();
+  const owner = d.externalAccountIdentifiers && d.externalAccountIdentifiers.obfuscatedExternalAccountId;
+  const keyRef = db.collection("subTokens").doc(tokenKey(token));
+  let uid = owner || expectUid || null;
+  if (!owner) {
+    const k = await keyRef.get();
+    if (k.exists) uid = k.data().uid;
+  }
+  if (!uid) return null;
+  if (expectUid && uid !== expectUid) throw new HttpsError("permission-denied", "other-account");
+  const ref = db.collection("users").doc(uid);
+  await db.runTransaction(async (t) => {
+    const snap = await t.get(ref);
+    const k = await t.get(keyRef);
+    if (k.exists && k.data().uid !== uid) throw new HttpsError("permission-denied", "other-account");
+    if (!snap.exists) return;
+    const old = snap.data().sub;
+    // Behåll det köp som gäller längst, eller uppdatera samma köp.
+    if (!old || old.token === token || sub.expiry >= (old.expiry || 0)) {
+      t.set(ref, { sub }, { merge: true });
+    }
+    if (!k.exists) t.set(keyRef, { uid, createdAt: now });
+  });
+  return uid;
+}
+
+let sharedTransporter = null;
+function lazyTransporter() {
+  if (!sharedTransporter) sharedTransporter = makeTransporter();
+  return sharedTransporter;
+}
+
+function statusFor(u, now) {
+  const acc = accessOf(u, now);
+  const s = u.sub || {};
+  return {
+    phase: acc.phase === "delete" ? "idle" : acc.phase,
+    freeStart: u.freeStart || 0,
+    freeUntil: u.freeUntil || 0,
+    paidUntil: paidUntil(u),
+    autoRenew: !!s.autoRenew,
+    pauseAt: acc.pauseAt || 0,
+    deleteAt: acc.deleteAt || 0,
+  };
+}
+
+// Anropas av appen vid start: ger gratisperioden och returnerar status.
+exports.subscriptionStatus = onCall(
+  { region: REGION, secrets: SECRETS },
+  async (request) => {
+    if (!request.auth) throw new HttpsError("unauthenticated", "unauthenticated");
+    const uid = request.auth.uid;
+    const ref = getFirestore().collection("users").doc(uid);
+    const now = Date.now();
+    await ensureFreePeriod(ref, now);
+    await processSubscription(uid, lazyTransporter, now);
+    const snap = await ref.get();
+    return statusFor(snap.exists ? snap.data() : {}, now);
+  }
+);
+
+// Anropas av appen efter ett köp eller när köp återställs.
+exports.verifySubscription = onCall(
+  { region: REGION, secrets: SECRETS },
+  async (request) => {
+    if (!request.auth) throw new HttpsError("unauthenticated", "unauthenticated");
+    const token = request.data && request.data.token;
+    if (typeof token !== "string" || token.length < 10 || token.length > 4096) {
+      throw new HttpsError("invalid-argument", "token");
+    }
+    const uid = request.auth.uid;
+    const now = Date.now();
+    try {
+      await syncPurchase(token, uid, now);
+    } catch (err) {
+      if (err instanceof HttpsError) throw err;
+      console.error("verifySubscription failed for", uid, err);
+      throw new HttpsError("unavailable", "play-api");
+    }
+    await processSubscription(uid, lazyTransporter, now);
+    const snap = await getFirestore().collection("users").doc(uid).get();
+    return statusFor(snap.exists ? snap.data() : {}, now);
+  }
+);
+
+// Realtidsnotiser från Google Play (förnyelse, uppsägning, misslyckad betalning ...).
+exports.playBillingNotification = onMessagePublished(
+  { topic: RTDN_TOPIC, region: REGION, secrets: SECRETS },
+  async (event) => {
+    const msg = event.data && event.data.message && event.data.message.json;
+    if (!msg || msg.testNotification) {
+      console.log("Play test notification received");
+      return;
+    }
+    if (msg.packageName !== PACKAGE_NAME) return;
+    const n = msg.subscriptionNotification;
+    if (!n || !n.purchaseToken) return;
+    const now = Date.now();
+    try {
+      const uid = await syncPurchase(n.purchaseToken, null, now);
+      if (uid) await processSubscription(uid, lazyTransporter, now);
+    } catch (err) {
+      console.error("playBillingNotification failed", n.notificationType, err);
+    }
+  }
+);
+
+// Körs varje timme: ger gratisperioder, kontrollerar köp som snart går ut
+// och byter fas (mejl till innehavare och mottagare, radering).
+exports.processSubscriptions = onSchedule(
+  { schedule: "every 60 minutes", region: REGION, secrets: SECRETS, timeoutSeconds: 540 },
+  async () => {
+    const db = getFirestore();
+    const snapshot = await db.collection("users").get();
+    const now = Date.now();
+    for (const doc of snapshot.docs) {
+      const u = doc.data();
+      try {
+        if (!u.freeUntil) {
+          await ensureFreePeriod(doc.ref, now);
+          continue;
+        }
+        const s = u.sub;
+        if (s && s.token && s.expiry < now + DAY_MS && now - (s.checkedAt || 0) > 6 * 60 * 60 * 1000) {
+          try {
+            await syncPurchase(s.token, doc.id, now);
+          } catch (err) {
+            console.error("Could not refresh purchase for", doc.id, err.message || err);
+          }
+        }
+        await processSubscription(doc.id, lazyTransporter, now);
+        await sendTrialPush(doc.id, now);
+      } catch (err) {
+        console.error("processSubscriptions failed for", doc.id, err);
+      }
+    }
+  }
+);
+
+// En gång i veckan: ta bort prenumerationsposter för konton som inte längre finns.
+exports.cleanupSubscriptionRecords = onSchedule(
+  { schedule: "every monday 03:00", timeZone: "Europe/Stockholm", region: REGION, timeoutSeconds: 540 },
+  async () => {
+    const snap = await getFirestore().collection("trials").get();
+    const ids = snap.docs.map((d) => d.id);
+    for (let i = 0; i < ids.length; i += 100) {
+      const batch = ids.slice(i, i + 100);
+      const res = await getAuth().getUsers(batch.map((uid) => ({ uid })));
+      for (const missing of res.notFound) {
+        await removeSubscriptionRecords(missing.uid);
+        console.log("Removed subscription records for deleted user", missing.uid);
+      }
+    }
+  }
+);

@@ -12,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 import 'firebase_options.dart';
 import 'strings_extra.dart';
 import 'strings_v2.dart';
+import 'strings_sub.dart';
+import 'subscription.dart';
 
 const appName = 'FEEL/FINE';
 
@@ -67,9 +69,11 @@ final ValueNotifier<String> appLang = ValueNotifier<String>(detectLang());
 
 String tr(String key, [Map<String, String> args = const {}]) {
   final l = appLang.value;
-  var s = moreStrings[l]?[key] ??
+  var s = subStrings[l]?[key] ??
+      moreStrings[l]?[key] ??
       strings[l]?[key] ??
       extraStrings[l]?[key] ??
+      subStrings['en']?[key] ??
       moreStrings['en']?[key] ??
       strings['en']![key] ??
       key;
@@ -877,11 +881,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   bool _langSynced = false;
+  bool _popupChecked = false;
 
   @override
   void initState() {
     super.initState();
     setupPush();
+    // v5: gratisperiod, köp som ska återställas och prenumerationsstatus.
+    SubscriptionService.instance.start();
     // Servern behöver veta tidszonen för att räkna rätt lokal tid.
     userDoc().set(
       {'utcOffsetMinutes': DateTime.now().timeZoneOffset.inMinutes},
@@ -942,6 +949,15 @@ class _HomeScreenState extends State<HomeScreen> {
             });
           }
 
+          // v5: popup efter en och fem månader (en gång var).
+          if (!_popupChecked && data['freeUntil'] != null) {
+            _popupChecked = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) maybeShowSubscriptionPopup(context, data);
+            });
+          }
+          final banner = subscriptionBanner(context, data);
+
           final int deadline = data['deadline'] ?? 540; // 09:00
           final List<String> emails = emailsOf(data);
           final bool checkedIn = data['lastCheckin'] == todayKey();
@@ -974,6 +990,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    if (banner != null) ...[
+                      banner,
+                      const SizedBox(height: 24),
+                    ],
                     if (checkedIn) ...[
                       const Icon(Icons.check_circle,
                           size: 120, color: Colors.green),
@@ -1320,6 +1340,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       )
                     : Text(tr('save')),
               ),
+              const SizedBox(height: 24),
+              OutlinedButton.icon(
+                onPressed: () => openSubscriptionScreen(context),
+                icon: const Icon(Icons.card_membership),
+                label: Text(tr('sub_open')),
+              ),
               const SizedBox(height: 48),
               const Divider(),
               const SizedBox(height: 16),
@@ -1332,6 +1358,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   side: const BorderSide(color: Colors.red),
                 ),
               ),
+              const SizedBox(height: 8),
+              Text(tr('sub_delete_note'), style: const TextStyle(fontSize: 12)),
             ],
           ),
         ),
