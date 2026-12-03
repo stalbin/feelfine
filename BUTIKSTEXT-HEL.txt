@@ -27,6 +27,8 @@ Your privacy
 Good to know
 FEEL/FINE is an everyday helper, not an alarm or emergency service. It does not replace emergency calls or medical alert devices. The warning is only sent once your check-in time has passed. To send warnings you need an account and an internet connection when you check in. Allow notifications to receive reminders.
 
+FEEL/FINE is free for the first six months. After that it costs €1 per year as a subscription in Google Play, which you can cancel at any time. You will be reminded before every payment.
+
 === Svenska (sv-SE) ===
 FEEL/FINE är en enkel incheckning varje morgon.
 
@@ -51,6 +53,8 @@ Din integritet
 
 Bra att veta
 FEEL/FINE är en hjälp i vardagen, inte ett larm eller en larmtjänst. Den ersätter inte nödsamtal eller trygghetslarm. Varningen skickas först när tiden för incheckning har passerat. För att varningar ska kunna skickas behöver du ett konto och internetuppkoppling när du checkar in. Tillåt notiser för att få påminnelser.
+
+FEEL/FINE är gratis de första sex månaderna. Därefter kostar appen €1 per år som en prenumeration i Google Play, som du kan säga upp när du vill. Du får en påminnelse före varje betalning.
 
 === Français (fr-FR) ===
 FEEL/FINE est un check-in simple, chaque matin.
@@ -77,6 +81,8 @@ Votre vie privée
 Bon à savoir
 FEEL/FINE est une aide au quotidien, pas un système d'alarme ni un service d'urgence. Il ne remplace ni les appels d'urgence ni les dispositifs de téléassistance. L'alerte n'est envoyée qu'une fois l'heure du check-in passée. Pour envoyer des alertes, vous avez besoin d'un compte et d'une connexion Internet lors du check-in. Autorisez les notifications pour recevoir les rappels.
 
+FEEL/FINE est gratuit pendant les six premiers mois. Ensuite, il coûte 1 € par an sous forme d'abonnement Google Play, que vous pouvez résilier à tout moment. Vous recevez un rappel avant chaque paiement.
+
 === Español (es-ES) ===
 FEEL/FINE es un check-in sencillo para cada mañana.
 
@@ -101,6 +107,8 @@ Tu privacidad
 
 Conviene saber
 FEEL/FINE es una ayuda para el día a día, no una alarma ni un servicio de emergencias. No sustituye a las llamadas de emergencia ni a los dispositivos de teleasistencia. La alerta solo se envía cuando ha pasado la hora del check-in. Para enviar alertas necesitas una cuenta y conexión a internet cuando haces el check-in. Permite las notificaciones para recibir recordatorios.
+
+FEEL/FINE es gratis durante los primeros seis meses. Después cuesta 1 € al año como suscripción en Google Play, que puedes cancelar cuando quieras. Recibirás un recordatorio antes de cada pago.
 
 === Deutsch (de-DE) ===
 FEEL/FINE ist ein einfacher Check-in für jeden Morgen.
@@ -127,6 +135,8 @@ Deine Privatsphäre
 Gut zu wissen
 FEEL/FINE ist eine Hilfe im Alltag, kein Alarm und kein Notdienst. Es ersetzt weder Notrufe noch einen Hausnotruf. Die Warnung wird erst gesendet, wenn deine Check-in-Zeit vorbei ist. Um Warnungen zu senden, brauchst du ein Konto und beim Einchecken eine Internetverbindung. Erlaube Benachrichtigungen, um Erinnerungen zu erhalten.
 
+FEEL/FINE ist in den ersten sechs Monaten kostenlos. Danach kostet es 1 € pro Jahr als Abo bei Google Play, das du jederzeit kündigen kannst. Vor jeder Zahlung bekommst du eine Erinnerung.
+
 === Polski (pl-PL) ===
 FEEL/FINE to proste zameldowanie każdego ranka.
 
@@ -151,6 +161,8 @@ Twoja prywatność
 
 Warto wiedzieć
 FEEL/FINE to codzienna pomoc, a nie alarm ani służba ratunkowa. Nie zastępuje połączeń alarmowych ani urządzeń teleopieki. Alert jest wysyłany dopiero po upływie godziny zameldowania. Aby wysyłać alerty, potrzebujesz konta i połączenia z internetem podczas zameldowania. Zezwól na powiadomienia, aby otrzymywać przypomnienia.
+
+FEEL/FINE jest bezpłatne przez pierwsze sześć miesięcy. Potem kosztuje 1 € rocznie w formie subskrypcji w Google Play, którą możesz anulować w każdej chwili. Przed każdą płatnością otrzymasz przypomnienie.
 
 === Dansk (da-DK) ===
 FEEL/FINE er en enkel indtjekning hver morgen.
@@ -177,6 +189,8 @@ Dit privatliv
 Godt at vide
 FEEL/FINE er en hjælp i hverdagen, ikke en alarm eller en alarmtjeneste. Den erstatter ikke nødopkald eller nødkaldsanlæg. Advarslen sendes først, når tidspunktet for indtjekning er passeret. For at sende advarsler skal du have en konto og internetforbindelse, når du tjekker ind. Tillad notifikationer for at få påmindelser.
 
+FEEL/FINE er gratis de første seks måneder. Derefter koster appen 1 € om året som et abonnement i Google Play, som du kan opsige når som helst. Du får en påmindelse før hver betaling.
+
 === Norsk (no-NO) ===
 FEEL/FINE er en enkel innsjekking hver morgen.
 
@@ -201,6 +215,8 @@ Personvernet ditt
 
 Greit å vite
 FEEL/FINE er en hjelp i hverdagen, ikke en alarm eller en nødtjeneste. Den erstatter ikke nødsamtaler eller trygghetsalarm. Varselet sendes først når tidspunktet for innsjekking har passert. For å sende varsler trenger du en konto og internettilkobling når du sjekker inn. Tillat varslinger for å få påminnelser.
+
+FEEL/FINE er gratis de første seks månedene. Deretter koster appen 1 € per år som et abonnement i Google Play, som du kan si opp når som helst. Du får en påminnelse før hver betaling.
 
 === Suomi (fi-FI) ===
 FEEL/FINE on helppo ilmoittautuminen joka aamu.
@@ -227,6 +243,8 @@ Yksityisyytesi
 Hyvä tietää
 FEEL/FINE on arjen apuväline, ei hälytin eikä hätäpalvelu. Se ei korvaa hätäpuheluita eikä turvapuhelinta. Varoitus lähetetään vasta, kun ilmoittautumisaika on ohi. Varoitusten lähettämiseen tarvitset tilin ja internetyhteyden ilmoittautuessasi. Salli ilmoitukset, niin saat muistutukset.
 
+FEEL/FINE on ilmainen ensimmäiset kuusi kuukautta. Sen jälkeen se maksaa 1 € vuodessa Google Play -tilauksena, jonka voit perua milloin tahansa. Saat muistutuksen ennen jokaista maksua.
+
 === Português (pt-PT) ===
 O FEEL/FINE é um check-in simples para todas as manhãs.
 
@@ -251,6 +269,8 @@ A sua privacidade
 
 Bom saber
 O FEEL/FINE é uma ajuda no dia a dia, não um alarme nem um serviço de emergência. Não substitui as chamadas de emergência nem os dispositivos de teleassistência. O alerta só é enviado depois de passar a hora do check-in. Para enviar alertas, precisa de uma conta e de ligação à internet quando faz o check-in. Permita as notificações para receber lembretes.
+
+O FEEL/FINE é gratuito durante os primeiros seis meses. Depois custa 1 € por ano como subscrição no Google Play, que pode cancelar a qualquer momento. Recebe um lembrete antes de cada pagamento.
 
 === Italiano (it-IT) ===
 FEEL/FINE è un semplice check-in per ogni mattina.
@@ -277,6 +297,8 @@ La tua privacy
 Buono a sapersi
 FEEL/FINE è un aiuto per la vita di tutti i giorni, non un allarme né un servizio di emergenza. Non sostituisce le chiamate di emergenza né i dispositivi di telesoccorso. L'avviso viene inviato solo dopo che è passata l'ora del check-in. Per inviare avvisi ti servono un account e una connessione a internet quando fai il check-in. Consenti le notifiche per ricevere i promemoria.
 
+FEEL/FINE è gratuito per i primi sei mesi. Dopo costa 1 € all'anno come abbonamento su Google Play, che puoi annullare in qualsiasi momento. Riceverai un promemoria prima di ogni pagamento.
+
 === Українська (uk-UA) ===
 FEEL/FINE — це проста відмітка щоранку.
 
@@ -301,6 +323,8 @@ FEEL/FINE — це проста відмітка щоранку.
 
 Варто знати
 FEEL/FINE — це помічник на щодень, а не сигналізація чи екстрена служба. Він не замінює дзвінків до екстрених служб чи тривожної кнопки. Сповіщення надсилається лише тоді, коли час відмітки вже минув. Щоб надсилати сповіщення, потрібні обліковий запис і підключення до інтернету під час відмітки. Дозвольте сповіщення, щоб отримувати нагадування.
+
+FEEL/FINE безкоштовний протягом перших шести місяців. Далі він коштує 1 € на рік як підписка в Google Play, яку можна будь-коли скасувати. Перед кожним платежем ви отримаєте нагадування.
 
 === 日本語 (ja-JP) ===
 FEEL/FINE は、毎朝のシンプルなチェックインアプリです。
@@ -327,6 +351,8 @@ FEEL/FINE は、毎朝のシンプルなチェックインアプリです。
 ご注意
 FEEL/FINE は日常をサポートするアプリであり、警報装置や緊急サービスではありません。緊急通報や緊急通報装置の代わりにはなりません。警告はチェックインの時刻を過ぎてから送信されます。警告を送るには、アカウントとチェックイン時のインターネット接続が必要です。リマインダーを受け取るには通知を許可してください。
 
+FEEL/FINE は最初の 6 か月間無料です。その後は Google Play の定期購入で年額 1 ユーロです。定期購入はいつでも解約でき、毎回のお支払いの前にリマインダーが届きます。
+
 === 简体中文 (zh-CN) ===
 FEEL/FINE 是一个每天早上简单签到的应用。
 
@@ -352,6 +378,8 @@ FEEL/FINE 是一个每天早上简单签到的应用。
 须知
 FEEL/FINE 是日常生活的小帮手，不是报警器或紧急服务。它不能替代紧急呼叫或紧急呼叫器。只有在签到时间过后才会发送警告。发送警告需要账户，并且签到时需要联网。请允许通知以接收提醒。
 
+FEEL/FINE 前六个月免费。之后通过 Google Play 订阅，每年 1 欧元，可随时取消。每次扣款前你都会收到提醒。
+
 === 繁體中文 (zh-TW) ===
 FEEL/FINE 是一個每天早上簡單簽到的應用程式。
 
@@ -376,3 +404,5 @@ FEEL/FINE 是一個每天早上簡單簽到的應用程式。
 
 須知
 FEEL/FINE 是日常生活的小幫手，不是警報器或緊急服務。它不能取代緊急電話或緊急救援系統。只有在簽到時間過後才會傳送警告。傳送警告需要帳號，而且簽到時需要連上網路。請允許通知以接收提醒。
+
+FEEL/FINE 前六個月免費。之後透過 Google Play 訂閱，每年 1 歐元，可隨時取消。每次扣款前你都會收到提醒。
