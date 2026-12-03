@@ -6,6 +6,7 @@
 | Första start av version 1.1.0 | Servern ger sex månaders gratisperiod (`freeStart`, `freeUntil`). |
 | 1 månad | En informationspopup i appen och en push-notis i telefonen. |
 | 5 månader | En popup med knappen **Prenumeration** och en push-notis i telefonen. Köpet använder erbjudandet `freemonth`, så den första betalningen sker när gratisperioden är slut. |
+| 7 dagar före varje betalning | Innehavaren får mejl och en push-notis med datum och pris och information om hur man säger upp prenumerationen. Gäller före den första betalningen när gratismånaden slutar och före varje årlig förnyelse (fältet `subRenew`). |
 | 6 månader utan prenumeration | Innehavaren får mejl och en push-notis. Godkända mottagare får mejl om att bevakningen pausas om 30 dagar. Varningarna fortsätter. |
 | 7 månader | Bevakningen pausas: inga varningar, påminnelser eller incheckningsmejl. Innehavaren och mottagarna får ett sista mejl. |
 | 19 månader | Kontot raderas, alltså 12 månader efter att det pausades. Innehavaren får ett mejl. |
@@ -18,7 +19,7 @@ Detsamma gäller när en betald prenumeration går ut: räkningen börjar från 
 - `lib/strings_sub.dart`: texterna i appen (15 språk).
 - `functions/index.js`, avsnittet "v5": funktionerna `subscriptionStatus`, `verifySubscription`, `playBillingNotification`, `processSubscriptions` (varje timme) och `cleanupSubscriptionRecords` (varje måndag).
 - `functions/texts_sub.js`: texterna i mejl och notiser (15 språk).
-- `firestore.rules`: `freeStart`, `freeUntil`, `sub`, `subFlow` och `subPush` kan bara skrivas av servern.
+- `firestore.rules`: `freeStart`, `freeUntil`, `sub`, `subFlow`, `subPush` och `subRenew` kan bara skrivas av servern.
 - `public/privacy*.html`: avsnittet om prenumerationen.
 
 ## Engångsinställningar

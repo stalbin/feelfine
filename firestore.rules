@@ -4,7 +4,7 @@ service cloud.firestore {
     match /users/{userId} {
       function serverOnly() {
         return ['recipient', 'recipients', 'alertDate', 'alertSent', 'lastRequestAt', 'lastAlertDate', 'checkinMailDate', 'pushGoneAt',
-                'freeStart', 'freeUntil', 'sub', 'subFlow', 'subPush'];
+                'freeStart', 'freeUntil', 'sub', 'subFlow', 'subPush', 'subRenew'];
       }
       function validEmails() {
         return !('emails' in request.resource.data)

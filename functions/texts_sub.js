@@ -18,6 +18,9 @@ const RAW = {
     pushIdle: "Monitoring is paused. Subscribe to start it again.",
     pushMonth1: "FEEL/FINE is free until {d}. After that, the app costs €1 per year.",
     pushMonth5: "Your free period ends on {d}. Open the app and subscribe for €1 per year, and monitoring continues as usual.",
+    renewSubject: "FEEL/FINE: your subscription renews on {d}",
+    renewBody: "Hello!\n\nYour FEEL/FINE subscription renews automatically on {d}. Google Play will then charge {s} for the next year.\n\nIf you want to continue, you do not need to do anything.\n\nIf you do not want to continue, cancel the subscription before {d}: in the app under Settings → Subscription, or in the Play Store under Payments & subscriptions → Subscriptions. Monitoring then continues until {d}.\n\n— FEEL/FINE",
+    pushRenew: "Your subscription renews on {d} for {s}. To stop it, cancel in Google Play before then.",
   },
   sv: {
     graceOwnerSubject: "FEEL/FINE: din prenumeration är inte aktiv",
@@ -36,6 +39,9 @@ const RAW = {
     pushIdle: "Bevakningen är pausad. Prenumerera för att starta den igen.",
     pushMonth1: "FEEL/FINE är gratis till och med {d}. Därefter kostar appen €1 per år.",
     pushMonth5: "Din gratisperiod slutar {d}. Öppna appen och prenumerera för €1 per år, så fortsätter bevakningen som vanligt.",
+    renewSubject: "FEEL/FINE: din prenumeration förnyas {d}",
+    renewBody: "Hej!\n\nDin prenumeration på FEEL/FINE förnyas automatiskt {d}. Google Play drar då {s} för nästa år.\n\nVill du fortsätta behöver du inte göra något.\n\nVill du inte fortsätta avslutar du prenumerationen före {d}: i appen under Inställningar → Prenumeration, eller i Play Butik under Betalningar och prenumerationer → Prenumerationer. Bevakningen fortsätter då till och med {d}.\n\n— FEEL/FINE",
+    pushRenew: "Din prenumeration förnyas {d} för {s}. Vill du inte fortsätta avslutar du den i Google Play innan dess.",
   },
   fr: {
     graceOwnerSubject: "FEEL/FINE : votre abonnement n'est pas actif",
@@ -54,6 +60,9 @@ const RAW = {
     pushIdle: "La surveillance est suspendue. Abonnez-vous pour la relancer.",
     pushMonth1: "FEEL/FINE est gratuit jusqu'au {d}. Ensuite, l'application coûte 1 € par an.",
     pushMonth5: "Votre période gratuite se termine le {d}. Ouvrez l'application et abonnez-vous pour 1 € par an : la surveillance continuera normalement.",
+    renewSubject: "FEEL/FINE : votre abonnement sera renouvelé le {d}",
+    renewBody: "Bonjour,\n\nVotre abonnement FEEL/FINE sera renouvelé automatiquement le {d}. Google Play prélèvera alors {s} pour l'année suivante.\n\nSi vous souhaitez continuer, vous n'avez rien à faire.\n\nSi vous ne souhaitez pas continuer, résiliez l'abonnement avant le {d} : dans l'application sous Paramètres → Abonnement, ou dans le Play Store sous Paiements et abonnements → Abonnements. La surveillance continue alors jusqu'au {d}.\n\n— FEEL/FINE",
+    pushRenew: "Votre abonnement sera renouvelé le {d} pour {s}. Pour l'arrêter, résiliez-le dans Google Play avant cette date.",
   },
   es: {
     graceOwnerSubject: "FEEL/FINE: tu suscripción no está activa",
@@ -72,6 +81,9 @@ const RAW = {
     pushIdle: "La supervisión está pausada. Suscríbete para reanudarla.",
     pushMonth1: "FEEL/FINE es gratuita hasta el {d}. Después, la aplicación cuesta 1 € al año.",
     pushMonth5: "Tu periodo gratuito termina el {d}. Abre la aplicación y suscríbete por 1 € al año para que la supervisión siga con normalidad.",
+    renewSubject: "FEEL/FINE: tu suscripción se renueva el {d}",
+    renewBody: "¡Hola!\n\nTu suscripción a FEEL/FINE se renueva automáticamente el {d}. Google Play cobrará entonces {s} por el próximo año.\n\nSi quieres continuar, no tienes que hacer nada.\n\nSi no quieres continuar, cancela la suscripción antes del {d}: en la aplicación, en Ajustes → Suscripción, o en Play Store, en Pagos y suscripciones → Suscripciones. La supervisión seguirá hasta el {d}.\n\n— FEEL/FINE",
+    pushRenew: "Tu suscripción se renueva el {d} por {s}. Para detenerla, cancélala en Google Play antes de esa fecha.",
   },
   de: {
     graceOwnerSubject: "FEEL/FINE: Dein Abo ist nicht aktiv",
@@ -90,6 +102,9 @@ const RAW = {
     pushIdle: "Die Überwachung ist pausiert. Schließe ein Abo ab, um sie wieder zu starten.",
     pushMonth1: "FEEL/FINE ist bis einschließlich {d} kostenlos. Danach kostet die App 1 € pro Jahr.",
     pushMonth5: "Deine kostenlose Zeit endet am {d}. Öffne die App und schließe für 1 € pro Jahr ein Abo ab, dann läuft die Überwachung wie gewohnt weiter.",
+    renewSubject: "FEEL/FINE: dein Abo verlängert sich am {d}",
+    renewBody: "Hallo!\n\nDein FEEL/FINE-Abo verlängert sich automatisch am {d}. Google Play bucht dann {s} für das nächste Jahr ab.\n\nWenn du weitermachen möchtest, musst du nichts tun.\n\nWenn du nicht weitermachen möchtest, kündige das Abo vor dem {d}: in der App unter Einstellungen → Abo oder im Play Store unter Zahlungen und Abos → Abos. Die Überwachung läuft dann noch bis zum {d}.\n\n— FEEL/FINE",
+    pushRenew: "Dein Abo verlängert sich am {d} für {s}. Wenn du es beenden möchtest, kündige es vorher in Google Play.",
   },
   pl: {
     graceOwnerSubject: "FEEL/FINE: Twoja subskrypcja nie jest aktywna",
@@ -108,6 +123,9 @@ const RAW = {
     pushIdle: "Monitorowanie jest wstrzymane. Wykup subskrypcję, aby je wznowić.",
     pushMonth1: "FEEL/FINE jest bezpłatna do {d}. Potem aplikacja kosztuje 1 € rocznie.",
     pushMonth5: "Twój darmowy okres kończy się {d}. Otwórz aplikację i wykup subskrypcję za 1 € rocznie, a monitorowanie będzie działać jak dotąd.",
+    renewSubject: "FEEL/FINE: Twoja subskrypcja odnowi się {d}",
+    renewBody: "Dzień dobry!\n\nTwoja subskrypcja FEEL/FINE odnowi się automatycznie {d}. Google Play pobierze wtedy {s} za kolejny rok.\n\nJeśli chcesz kontynuować, nie musisz nic robić.\n\nJeśli nie chcesz kontynuować, anuluj subskrypcję przed {d}: w aplikacji w Ustawieniach → Subskrypcja lub w Sklepie Play w Płatnościach i subskrypcjach → Subskrypcje. Monitorowanie będzie wtedy działać do {d}.\n\n— FEEL/FINE",
+    pushRenew: "Twoja subskrypcja odnowi się {d} za {s}. Aby ją zakończyć, anuluj ją wcześniej w Google Play.",
   },
   da: {
     graceOwnerSubject: "FEEL/FINE: dit abonnement er ikke aktivt",
@@ -126,6 +144,9 @@ const RAW = {
     pushIdle: "Overvågningen er sat på pause. Tegn abonnement for at starte den igen.",
     pushMonth1: "FEEL/FINE er gratis til og med {d}. Derefter koster appen 1 € om året.",
     pushMonth5: "Din gratisperiode slutter {d}. Åbn appen og tegn abonnement for 1 € om året, så fortsætter overvågningen som normalt.",
+    renewSubject: "FEEL/FINE: dit abonnement fornyes {d}",
+    renewBody: "Hej!\n\nDit abonnement på FEEL/FINE fornyes automatisk {d}. Google Play trækker da {s} for det næste år.\n\nHvis du vil fortsætte, behøver du ikke gøre noget.\n\nHvis du ikke vil fortsætte, skal du opsige abonnementet før {d}: i appen under Indstillinger → Abonnement eller i Play Butik under Betalinger og abonnementer → Abonnementer. Overvågningen fortsætter så til og med {d}.\n\n— FEEL/FINE",
+    pushRenew: "Dit abonnement fornyes {d} for {s}. Vil du ikke fortsætte, så opsig det i Google Play inden da.",
   },
   no: {
     graceOwnerSubject: "FEEL/FINE: abonnementet ditt er ikke aktivt",
@@ -144,6 +165,9 @@ const RAW = {
     pushIdle: "Overvåkingen er satt på pause. Abonner for å starte den igjen.",
     pushMonth1: "FEEL/FINE er gratis til og med {d}. Deretter koster appen 1 € per år.",
     pushMonth5: "Gratisperioden din slutter {d}. Åpne appen og abonner for 1 € per år, så fortsetter overvåkingen som vanlig.",
+    renewSubject: "FEEL/FINE: abonnementet ditt fornyes {d}",
+    renewBody: "Hei!\n\nAbonnementet ditt på FEEL/FINE fornyes automatisk {d}. Google Play trekker da {s} for neste år.\n\nHvis du vil fortsette, trenger du ikke gjøre noe.\n\nHvis du ikke vil fortsette, sier du opp abonnementet før {d}: i appen under Innstillinger → Abonnement, eller i Play Butikk under Betalinger og abonnementer → Abonnementer. Overvåkingen fortsetter da til og med {d}.\n\n— FEEL/FINE",
+    pushRenew: "Abonnementet ditt fornyes {d} for {s}. Vil du ikke fortsette, sier du det opp i Google Play før det.",
   },
   fi: {
     graceOwnerSubject: "FEEL/FINE: tilauksesi ei ole voimassa",
@@ -162,6 +186,9 @@ const RAW = {
     pushIdle: "Seuranta on keskeytetty. Tee tilaus, niin se alkaa uudelleen.",
     pushMonth1: "FEEL/FINE on ilmainen {d} asti. Sen jälkeen sovellus maksaa 1 € vuodessa.",
     pushMonth5: "Ilmaisjaksosi päättyy {d}. Avaa sovellus ja tee tilaus hintaan 1 € vuodessa, niin seuranta jatkuu tavalliseen tapaan.",
+    renewSubject: "FEEL/FINE: tilauksesi uusiutuu {d}",
+    renewBody: "Hei!\n\nFEEL/FINE-tilauksesi uusiutuu automaattisesti {d}. Google Play veloittaa silloin {s} seuraavasta vuodesta.\n\nJos haluat jatkaa, sinun ei tarvitse tehdä mitään.\n\nJos et halua jatkaa, peru tilaus ennen {d}: sovelluksessa kohdassa Asetukset → Tilaus tai Play Kaupassa kohdassa Maksut ja tilaukset → Tilaukset. Seuranta jatkuu silloin {d} asti.\n\n— FEEL/FINE",
+    pushRenew: "Tilauksesi uusiutuu {d} hintaan {s}. Jos et halua jatkaa, peru se Google Playssa ennen sitä.",
   },
   pt: {
     graceOwnerSubject: "FEEL/FINE: a sua subscrição não está ativa",
@@ -180,6 +207,9 @@ const RAW = {
     pushIdle: "A monitorização está pausada. Subscreva para a retomar.",
     pushMonth1: "O FEEL/FINE é gratuito até {d}. Depois disso, a aplicação custa 1 € por ano.",
     pushMonth5: "O seu período gratuito termina em {d}. Abra a aplicação e subscreva por 1 € por ano para que a monitorização continue normalmente.",
+    renewSubject: "FEEL/FINE: a sua subscrição é renovada em {d}",
+    renewBody: "Olá!\n\nA sua subscrição do FEEL/FINE é renovada automaticamente em {d}. O Google Play cobrará então {s} pelo próximo ano.\n\nSe quiser continuar, não precisa de fazer nada.\n\nSe não quiser continuar, cancele a subscrição antes de {d}: na aplicação, em Definições → Subscrição, ou na Play Store, em Pagamentos e subscrições → Subscrições. A monitorização continua então até {d}.\n\n— FEEL/FINE",
+    pushRenew: "A sua subscrição é renovada em {d} por {s}. Para a terminar, cancele-a no Google Play antes dessa data.",
   },
   it: {
     graceOwnerSubject: "FEEL/FINE: il tuo abbonamento non è attivo",
@@ -198,6 +228,9 @@ const RAW = {
     pushIdle: "Il monitoraggio è sospeso. Abbonati per riattivarlo.",
     pushMonth1: "FEEL/FINE è gratuita fino al {d}. Dopo, l'app costa 1 € all'anno.",
     pushMonth5: "Il tuo periodo gratuito finisce il {d}. Apri l'app e abbonati per 1 € all'anno: il monitoraggio continuerà normalmente.",
+    renewSubject: "FEEL/FINE: il tuo abbonamento si rinnova il {d}",
+    renewBody: "Ciao!\n\nIl tuo abbonamento a FEEL/FINE si rinnova automaticamente il {d}. Google Play addebiterà allora {s} per l'anno successivo.\n\nSe vuoi continuare, non devi fare nulla.\n\nSe non vuoi continuare, annulla l'abbonamento prima del {d}: nell'app in Impostazioni → Abbonamento, oppure nel Play Store in Pagamenti e abbonamenti → Abbonamenti. Il monitoraggio continuerà fino al {d}.\n\n— FEEL/FINE",
+    pushRenew: "Il tuo abbonamento si rinnova il {d} per {s}. Per interromperlo, annullalo in Google Play prima di quella data.",
   },
   uk: {
     graceOwnerSubject: "FEEL/FINE: ваша підписка неактивна",
@@ -216,6 +249,9 @@ const RAW = {
     pushIdle: "Нагляд призупинено. Оформіть підписку, щоб відновити його.",
     pushMonth1: "FEEL/FINE безкоштовний до {d} включно. Після цього застосунок коштує 1 € на рік.",
     pushMonth5: "Ваш безкоштовний період закінчується {d}. Відкрийте застосунок і оформіть підписку за 1 € на рік, щоб нагляд працював як зазвичай.",
+    renewSubject: "FEEL/FINE: ваша підписка поновиться {d}",
+    renewBody: "Вітаємо!\n\nВаша підписка FEEL/FINE автоматично поновиться {d}. Тоді Google Play спише {s} за наступний рік.\n\nЯкщо хочете продовжити, нічого робити не потрібно.\n\nЯкщо не хочете продовжувати, скасуйте підписку до {d}: у застосунку в розділі Налаштування → Підписка або в Play Маркеті в розділі Платежі й підписки → Підписки. Нагляд тоді працюватиме до {d}.\n\n— FEEL/FINE",
+    pushRenew: "Ваша підписка поновиться {d} за {s}. Щоб припинити її, скасуйте підписку в Google Play до цієї дати.",
   },
   ja: {
     graceOwnerSubject: "FEEL/FINE：サブスクリプションが有効ではありません",
@@ -234,6 +270,9 @@ const RAW = {
     pushIdle: "見守りは一時停止中です。登録すると再開します。",
     pushMonth1: "FEEL/FINE は {d} まで無料です。その後は年額 1 ユーロです。",
     pushMonth5: "無料期間は {d} に終わります。アプリを開いて年額 1 ユーロで登録すると、見守りはこれまでどおり続きます。",
+    renewSubject: "FEEL/FINE：サブスクリプションは {d} に更新されます",
+    renewBody: "こんにちは。\n\nFEEL/FINE のサブスクリプションは {d} に自動更新されます。その際、Google Play で翌年分の {s} が請求されます。\n\n続ける場合は、何もする必要はありません。\n\n続けない場合は、{d} より前に解約してください。アプリの「設定 → サブスクリプション」、または Play ストアの「お支払いと定期購入 → 定期購入」から解約できます。見守りは {d} まで続きます。\n\n— FEEL/FINE",
+    pushRenew: "サブスクリプションは {d} に {s} で更新されます。続けない場合は、それまでに Google Play で解約してください。",
   },
   zh: {
     graceOwnerSubject: "FEEL/FINE：你的订阅未生效",
@@ -252,6 +291,9 @@ const RAW = {
     pushIdle: "守护已暂停。订阅即可重新开始。",
     pushMonth1: "FEEL/FINE 在 {d}（含）之前免费。之后每年 1 欧元。",
     pushMonth5: "你的免费期将于 {d} 结束。打开应用，以每年 1 欧元订阅，守护将照常继续。",
+    renewSubject: "FEEL/FINE：你的订阅将于 {d} 续订",
+    renewBody: "你好！\n\n你的 FEEL/FINE 订阅将于 {d} 自动续订。届时 Google Play 将收取下一年的费用 {s}。\n\n如果你想继续，无需任何操作。\n\n如果你不想继续，请在 {d} 之前取消订阅：在应用的“设置 → 订阅”中，或在 Play 商店的“付款和订阅 → 订阅”中。守护将持续到 {d}。\n\n— FEEL/FINE",
+    pushRenew: "你的订阅将于 {d} 以 {s} 续订。如不想继续，请在此之前在 Google Play 中取消。",
   },
   "zh-TW": {
     graceOwnerSubject: "FEEL/FINE：你的訂閱未生效",
@@ -270,6 +312,9 @@ const RAW = {
     pushIdle: "守護已暫停。訂閱即可重新開始。",
     pushMonth1: "FEEL/FINE 在 {d}（含）之前免費。之後每年 1 歐元。",
     pushMonth5: "你的免費期將於 {d} 結束。開啟應用程式，以每年 1 歐元訂閱，守護將照常繼續。",
+    renewSubject: "FEEL/FINE：你的訂閱將於 {d} 續訂",
+    renewBody: "你好！\n\n你的 FEEL/FINE 訂閱將於 {d} 自動續訂。屆時 Google Play 將收取下一年的費用 {s}。\n\n如果你想繼續，無需任何操作。\n\n如果你不想繼續，請在 {d} 之前取消訂閱：在應用程式的「設定 → 訂閱」中，或在 Play 商店的「付款和訂閱 → 訂閱」中。守護將持續到 {d}。\n\n— FEEL/FINE",
+    pushRenew: "你的訂閱將於 {d} 以 {s} 續訂。如不想繼續，請在此之前在 Google Play 中取消。",
   },
 };
 

@@ -1236,6 +1236,51 @@ async function sendTrialPush(uid, now) {
   console.log("Trial push", kind, "sent for user", uid);
 }
 
+// Påminnelse med mejl och push-notis 7 dagar innan Google Play drar pengar,
+// både före den första betalningen (när gratismånaden slutar) och före varje
+// årlig förnyelse. Skickas en gång per förnyelsedatum (fältet subRenew).
+const RENEW_NOTICE_DAYS = 7;
+
+function priceText(u) {
+  const p = u.sub && u.sub.price;
+  if (!p || !p.currency) return "€1";
+  try {
+    return new Intl.NumberFormat(normLang(u.lang), { style: "currency", currency: p.currency }).format(p.amount);
+  } catch (err) {
+    return `${p.amount} ${p.currency}`;
+  }
+}
+
+async function sendRenewReminder(uid, getTransporter, now) {
+  const db = getFirestore();
+  const ref = db.collection("users").doc(uid);
+  let u = null;
+  let due = false;
+  await db.runTransaction(async (t) => {
+    due = false;
+    const snap = await t.get(ref);
+    if (!snap.exists) return;
+    u = snap.data();
+    const s = u.sub;
+    if (!s || !s.autoRenew || !s.expiry || s.state !== "SUBSCRIPTION_STATE_ACTIVE") return;
+    if (s.expiry <= now || s.expiry - now > RENEW_NOTICE_DAYS * DAY_MS) return;
+    if (u.subRenew === s.expiry) return;
+    t.set(ref, { subRenew: s.expiry }, { merge: true });
+    due = true;
+  });
+  if (!due) return;
+  const lang = normLang(u.lang);
+  const tx = T[lang] && T[lang].sub_renewSubject ? T[lang] : T.en;
+  const price = priceText(u);
+  const date = dateFor(u, u.sub.expiry);
+  const owner = await getSenderEmail(uid);
+  if (owner && owner !== "-") {
+    await sendMail(getTransporter, owner, tx.sub_renewSubject(price, date), withNote(tx, tx.sub_renewBody(price, date)));
+  }
+  if (hasTokens(u)) await pushOwner(u, tx.sub_pushRenew(price, date));
+  console.log("Renewal reminder sent for user", uid);
+}
+
 // ---- Google Play Developer API ----
 const playAuth = new GoogleAuth({ scopes: ["https://www.googleapis.com/auth/androidpublisher"] });
 
@@ -1252,15 +1297,20 @@ function subFromPlay(d, token, now) {
   let expiry = 0;
   let autoRenew = false;
   let productId = "";
+  let price = null;
   for (const it of Array.isArray(d.lineItems) ? d.lineItems : []) {
     const e = Date.parse(it.expiryTime || "") || 0;
     if (e >= expiry) {
       expiry = e;
       autoRenew = !!(it.autoRenewingPlan && it.autoRenewingPlan.autoRenewEnabled);
       productId = it.productId || "";
+      const rp = it.autoRenewingPlan && it.autoRenewingPlan.recurringPrice;
+      price = rp && rp.currencyCode
+        ? { currency: rp.currencyCode, amount: Number(rp.units || 0) + (rp.nanos || 0) / 1e9 }
+        : null;
     }
   }
-  return { token, state: d.subscriptionState || "", expiry, autoRenew, productId, checkedAt: now };
+  return { token, state: d.subscriptionState || "", expiry, autoRenew, productId, price, checkedAt: now };
 }
 
 function tokenKey(token) {
@@ -1396,7 +1446,10 @@ exports.processSubscriptions = onSchedule(
           continue;
         }
         const s = u.sub;
-        if (s && s.token && s.expiry < now + DAY_MS && now - (s.checkedAt || 0) > 6 * 60 * 60 * 1000) {
+        // Kontrollera köp som snart går ut eller förnyas, så att påminnelsen
+        // inte skickas för en prenumeration som redan har sagts upp.
+        if (s && s.token && s.expiry < now + (RENEW_NOTICE_DAYS + 1) * DAY_MS &&
+            now - (s.checkedAt || 0) > 6 * 60 * 60 * 1000) {
           try {
             await syncPurchase(s.token, doc.id, now);
           } catch (err) {
@@ -1405,6 +1458,7 @@ exports.processSubscriptions = onSchedule(
         }
         await processSubscription(doc.id, lazyTransporter, now);
         await sendTrialPush(doc.id, now);
+        await sendRenewReminder(doc.id, lazyTransporter, now);
       } catch (err) {
         console.error("processSubscriptions failed for", doc.id, err);
       }
