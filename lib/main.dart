@@ -809,6 +809,27 @@ Future<void> setupPush() async {
   } catch (e) {
     debugPrint('Could not start notifications: $e');
   }
+  // v7: ett tryck på förnyelsepåminnelsen öppnar prenumerationssidan i Google Play.
+  try {
+    final initial = await FirebaseMessaging.instance.getInitialMessage();
+    if (initial != null) _handlePushTap(initial);
+    if (!_pushTapListening) {
+      _pushTapListening = true;
+      FirebaseMessaging.onMessageOpenedApp.listen(_handlePushTap);
+    }
+  } catch (e) {
+    debugPrint('Could not handle notification tap: $e');
+  }
+}
+
+bool _pushTapListening = false;
+String? _lastHandledPush;
+
+void _handlePushTap(RemoteMessage m) {
+  if (m.data['open'] != 'manage_sub') return;
+  if (m.messageId != null && m.messageId == _lastHandledPush) return;
+  _lastHandledPush = m.messageId;
+  openPlaySubscriptions();
 }
 
 Future<void> logoutAndCleanup() async {

@@ -1077,9 +1077,11 @@ function confirmedRecipients(u) {
   );
 }
 
-async function sendMail(getTransporter, to, subject, text) {
+async function sendMail(getTransporter, to, subject, text, html) {
   try {
-    await getTransporter().sendMail({ from: SMTP_FROM.value().trim(), to, subject, text });
+    const msg = { from: SMTP_FROM.value().trim(), to, subject, text };
+    if (html) msg.html = html;
+    await getTransporter().sendMail(msg);
     return true;
   } catch (err) {
     console.error("Could not send subscription mail", err);
@@ -1087,13 +1089,14 @@ async function sendMail(getTransporter, to, subject, text) {
   }
 }
 
-async function pushOwner(u, body) {
+async function pushOwner(u, body, data) {
   const tokens = Array.isArray(u.fcmTokens) ? u.fcmTokens.filter((t) => typeof t === "string" && t) : [];
   if (tokens.length === 0) return;
   try {
     await getMessaging().sendEachForMulticast({
       tokens,
       notification: { title: APP, body },
+      data: data || {},
       android: { priority: "high" },
     });
   } catch (err) {
@@ -1240,6 +1243,16 @@ async function sendTrialPush(uid, now) {
 // både före den första betalningen (när gratismånaden slutar) och före varje
 // årlig förnyelse. Skickas en gång per förnyelsedatum (fältet subRenew).
 const RENEW_NOTICE_DAYS = 7;
+const PLAY_SUBS_URL =
+  `https://play.google.com/store/account/subscriptions?sku=${SUB_ID}&package=${PACKAGE_NAME}`;
+
+// HTML-version av mejlet där orden "Google Play" blir länkar till
+// prenumerationssidan i Google Play.
+function renewHtml(text) {
+  const link = `<a href="${PLAY_SUBS_URL}">Google Play</a>`;
+  return "<div style=\"font-family:sans-serif;font-size:15px;line-height:1.5\">" +
+    esc(text).split("Google Play").join(link).replace(/\n/g, "<br>") + "</div>";
+}
 
 function priceText(u) {
   const p = u.sub && u.sub.price;
@@ -1275,9 +1288,13 @@ async function sendRenewReminder(uid, getTransporter, now) {
   const date = dateFor(u, u.sub.expiry);
   const owner = await getSenderEmail(uid);
   if (owner && owner !== "-") {
-    await sendMail(getTransporter, owner, tx.sub_renewSubject(price, date), withNote(tx, tx.sub_renewBody(price, date)));
+    const body = withNote(tx, tx.sub_renewBody(price, date));
+    // Textversionen får adressen utskriven, HTML-versionen en länk på "Google Play".
+    const text = body.replace("\n\n— FEEL/FINE", `\n\n${PLAY_SUBS_URL}\n\n— FEEL/FINE`);
+    await sendMail(getTransporter, owner, tx.sub_renewSubject(price, date), text, renewHtml(body));
   }
-  if (hasTokens(u)) await pushOwner(u, tx.sub_pushRenew(price, date));
+  // Ett tryck på notisen öppnar appen, som går vidare till prenumerationssidan i Google Play.
+  if (hasTokens(u)) await pushOwner(u, tx.sub_pushRenew(price, date), { open: "manage_sub" });
   console.log("Renewal reminder sent for user", uid);
 }
 

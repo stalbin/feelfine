@@ -233,14 +233,17 @@ class SubscriptionService {
     }
   }
 
-  Future<void> openManage() async {
-    final uri = Uri.parse(
-        'https://play.google.com/store/account/subscriptions?sku=$subscriptionId&package=$packageName');
-    try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (e) {
-      debugPrint('Could not open Play subscriptions: $e');
-    }
+  Future<void> openManage() => openPlaySubscriptions();
+}
+
+/// Öppnar prenumerationssidan för FEEL/FINE i Google Play.
+Future<void> openPlaySubscriptions() async {
+  final uri = Uri.parse(
+      'https://play.google.com/store/account/subscriptions?sku=$subscriptionId&package=$packageName');
+  try {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (e) {
+    debugPrint('Could not open Play subscriptions: $e');
   }
 }
 
