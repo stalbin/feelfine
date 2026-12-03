@@ -558,7 +558,9 @@ exports.recipientAction = onRequest(
       return page(
         lang,
         texts.title,
-        `<p>${esc(texts.body)}</p><p><b>${esc(em)}</b></p>` +
+        `<p>${esc(texts.body)}</p>` +
+          (data.a === "stop" && tx.v4_stopNote ? `<p>${esc(tx.v4_stopNote())}</p>` : "") +
+          `<p><b>${esc(em)}</b></p>` +
           `<form method="POST" action="${action}">` +
           `<button type="submit" style="font-size:18px;padding:12px 20px">${esc(texts.button)}</button></form>`
       );
@@ -590,6 +592,7 @@ exports.recipientAction = onRequest(
         entry = { email: em, status: "new", requestedAt: 0 };
         entries.push(entry);
       }
+      const wasConfirmed = entry.status === "confirmed";
       entry.status =
         data.a === "confirm" || data.a === "all"
           ? "confirmed"
@@ -599,7 +602,20 @@ exports.recipientAction = onRequest(
       if (data.a === "all") entry.mode = "all";
       else if (data.a === "confirm") entry.mode = "missed";
       else delete entry.mode;
-      t.update(ref, { recipients: entries });
+      const upd = { recipients: entries };
+      // v7: när den sista godkända mottagaren slutar ta emot varningar
+      // får innehavaren besked, och kontot raderas om 30 dagar om appen inte öppnas.
+      if (data.a === "stop" || data.a === "decline") {
+        entry.unsubAt = Date.now();
+        const left = getEmails(u).filter((email) =>
+          entries.some((x) => x.email === email && x.status === "confirmed")
+        );
+        if (wasConfirmed && left.length === 0) {
+          upd.orphanAt = Date.now();
+          upd.orphanNotified = false;
+        }
+      }
+      t.update(ref, upd);
     });
 
     if (outcome === "gone") {
@@ -777,11 +793,13 @@ exports.notifyAccountDeleted = onCall(
     const ref = db.collection("users").doc(uid);
     let lang = "en";
     let targets = [];
+    let userData = null;
     await db.runTransaction(async (t) => {
       targets = [];
       const snap = await t.get(ref);
       if (!snap.exists) return;
       const u = snap.data();
+      userData = u;
       const emails = getEmails(u);
       const all = getEntries(u);
       const hit = all.filter((e) => e.status === "confirmed" && emails.includes(e.email));
@@ -794,6 +812,8 @@ exports.notifyAccountDeleted = onCall(
         ),
       });
     });
+    // v7: säg upp en eventuell prenumeration i Google Play.
+    if (userData) await cancelPlaySubscription(userData, uid);
     const sent = await sendEndMails(makeTransporter, "ended", uid, lang, targets);
     return { sent };
   }
@@ -836,7 +856,7 @@ async function endIfAbandoned(uid, getTransporter, now) {
 }
 
 exports.processEndings = onSchedule(
-  { schedule: "every 15 minutes", region: REGION, secrets: SECRETS },
+  { schedule: "every 15 minutes", region: REGION, secrets: SECRETS, timeoutSeconds: 300 },
   async () => {
     const db = getFirestore();
     const snapshot = await db.collection("users").get();
@@ -855,6 +875,7 @@ exports.processEndings = onSchedule(
         );
         if (needRemoved) await sendRemovedMails(doc.id, getTransporter);
         if (u.pushGoneAt && !hasTokens(u)) await endIfAbandoned(doc.id, getTransporter, now);
+        await processQuietAccount(doc.id, getTransporter, now);
       } catch (err) {
         console.error("processEndings failed for", doc.id, err);
       }
@@ -898,6 +919,9 @@ exports.checkMissedCheckins = onSchedule(
       if (minutesNow < deadline) continue;
       if (minutesNow > deadline + 120) continue;
       if (u.lastCheckin === localDate) continue;
+      // v7: efter 30 dagar i följd utan incheckning skickas inga fler varningar.
+      const missed = missedDays(u, localDate);
+      if (missed > SILENT_DAYS) continue;
 
       const sent =
         u.alertDate === localDate && Array.isArray(u.alertSent) ? [...u.alertSent] : [];
@@ -917,7 +941,9 @@ exports.checkMissedCheckins = onSchedule(
             from: SMTP_FROM.value().trim(),
             to: email,
             subject: tx.warnSubject,
-            text: withNote(tx, tx.warnBody(hh, mm, stop)),
+            text: withNote(tx, missed === DAY3
+              ? addDay3(tx.warnBody(hh, mm, stop), stop, txV4(u))
+              : tx.warnBody(hh, mm, stop)),
           });
           sent.push(email);
           changed = true;
@@ -928,7 +954,9 @@ exports.checkMissedCheckins = onSchedule(
       }
 
       if (changed) {
-        await doc.ref.set({ alertDate: localDate, alertSent: sent }, { merge: true });
+        const upd = { alertDate: localDate, alertSent: sent };
+        if (!u.lastCheckin && !u.noCheckinSince) upd.noCheckinSince = localDate;
+        await doc.ref.set(upd, { merge: true });
       }
     }
   }
@@ -1196,6 +1224,7 @@ async function processSubscription(uid, getTransporter, now) {
     if (owner !== "-") {
       await sendMail(getTransporter, owner, tx.sub_deletedOwnerSubject(), withNote(tx, tx.sub_deletedOwnerBody(owner)));
     }
+    await cancelPlaySubscription(u, uid);
     await ref.delete();
     await removeSubscriptionRecords(uid);
     try {
@@ -1394,6 +1423,8 @@ exports.subscriptionStatus = onCall(
     const uid = request.auth.uid;
     const ref = getFirestore().collection("users").doc(uid);
     const now = Date.now();
+    // v7: används för att se om innehavaren har öppnat appen.
+    await ref.update({ lastOpenAt: now }).catch(() => {});
     await ensureFreePeriod(ref, now);
     await processSubscription(uid, lazyTransporter, now);
     const snap = await ref.get();
@@ -1499,3 +1530,204 @@ exports.cleanupSubscriptionRecords = onSchedule(
     }
   }
 );
+
+// ---------------------------------------------------------------
+// v7: tre dagar utan incheckning, stopp efter 30 dagar och radering.
+//   - Dag 3 i följd utan incheckning: varningsmejlet får ett extra stycke
+//     om att mottagaren kan sluta ta emot mejlen.
+//   - Dag 31: inga fler varningar. Mottagarna och innehavaren får besked.
+//     Kontot raderas efter ytterligare 30 dagar om appen inte öppnas.
+//   - När den sista mottagaren slutat ta emot varningar: innehavaren får
+//     besked, och kontot raderas efter 30 dagar om appen inte öppnas.
+//   - Vid all radering sägs en eventuell prenumeration i Google Play upp.
+// ---------------------------------------------------------------
+{
+  const V4 = require("./texts_v4");
+  for (const l of Object.keys(V4)) T[l] = Object.assign({}, T[l] || {}, V4[l]);
+}
+const DAY3 = 3;
+const SILENT_DAYS = 30;
+const CLOSE_DAYS = 30;
+
+function txV4(u) {
+  const l = normLang(u.lang);
+  return T[l] && T[l].v4_warnDay3 ? T[l] : T.en;
+}
+
+// Antal dagar i följd utan incheckning, i dag inräknad.
+function missedDays(u, localDate) {
+  if (u.lastCheckin) return daysBetween(u.lastCheckin, localDate);
+  if (u.noCheckinSince) return daysBetween(u.noCheckinSince, localDate) + 1;
+  return 1;
+}
+
+function silenceBase(u) {
+  return u.lastCheckin || u.noCheckinSince || "";
+}
+
+// Lägger stycket för dag 3 före stycket med avregistreringslänken.
+function addDay3(body, stop, tx) {
+  const i = body.indexOf(stop);
+  const p = i < 0 ? -1 : body.lastIndexOf("\n\n", i);
+  if (p < 0) return body;
+  return body.slice(0, p) + "\n\n" + tx.v4_warnDay3() + body.slice(p);
+}
+
+function millis(v) {
+  if (!v) return 0;
+  if (typeof v === "number") return v;
+  if (typeof v.toMillis === "function") return v.toMillis();
+  return 0;
+}
+
+// Senaste gången innehavaren öppnade appen eller checkade in.
+function lastActive(u) {
+  return Math.max(millis(u.lastOpenAt), millis(u.lastCheckinAt));
+}
+
+// Säger upp prenumerationen i Google Play. Det betalda året gäller ut,
+// men inga fler betalningar dras.
+async function cancelPlaySubscription(u, uid) {
+  const s = u && u.sub;
+  if (!s || !s.token || !s.autoRenew || !s.expiry || s.expiry <= Date.now()) return false;
+  try {
+    const client = await playAuth.getClient();
+    await client.request({
+      method: "POST",
+      url:
+        "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/" +
+        `${PACKAGE_NAME}/purchases/subscriptions/${SUB_ID}/tokens/${encodeURIComponent(s.token)}:cancel`,
+    });
+    console.log("Cancelled Play subscription for user", uid);
+    return true;
+  } catch (err) {
+    console.error("Could not cancel Play subscription for", uid, err.message || err);
+    return false;
+  }
+}
+
+// Raderar kontot om check(data) fortfarande stämmer, säger upp prenumerationen
+// och skickar ett sista mejl till innehavaren och mottagarna.
+async function closeAccount(uid, reason, check, getTransporter, now) {
+  const db = getFirestore();
+  const ref = db.collection("users").doc(uid);
+  let u = null;
+  await db.runTransaction(async (t) => {
+    u = null;
+    const snap = await t.get(ref);
+    if (!snap.exists) return;
+    const d = snap.data();
+    if (!check(d)) return;
+    u = d;
+    t.delete(ref);
+  });
+  if (!u) return false;
+  const owner = await getSenderEmail(uid);
+  await cancelPlaySubscription(u, uid);
+  await removeSubscriptionRecords(uid);
+  try {
+    await getAuth().deleteUser(uid);
+  } catch (err) {
+    if (err.code !== "auth/user-not-found") console.error("Could not delete auth user", uid, err);
+  }
+  const tx = txV4(u);
+  const recent = getEntries(u)
+    .filter((e) => e.status === "unsubscribed" && millis(e.unsubAt) > now - 90 * DAY_MS)
+    .map((e) => e.email);
+  const recips = [...new Set([...confirmedRecipients(u), ...recent])];
+  if (owner !== "-") {
+    await sendMail(getTransporter, owner, tx.v4_closedOwnerSubject(), withNote(tx, tx.v4_closedOwnerBody()));
+    for (const email of recips) {
+      await sendMail(getTransporter, email, tx.v4_closedRecipSubject(owner), withNote(tx, tx.v4_closedRecipBody(owner)));
+    }
+  }
+  console.log("Closed account", uid, "reason:", reason, "recipient mails:", recips.length);
+  return true;
+}
+
+function orphanCanClose(d, now) {
+  return !!d.orphanAt && confirmedRecipients(d).length === 0 &&
+    lastActive(d) <= d.orphanAt && now >= d.orphanAt + CLOSE_DAYS * DAY_MS;
+}
+
+function silentCanClose(d, now) {
+  return !!d.silentEnd && d.silentEnd.base === silenceBase(d) &&
+    lastActive(d) <= d.silentEnd.at && now >= d.silentEnd.at + CLOSE_DAYS * DAY_MS;
+}
+
+async function processQuietAccount(uid, getTransporter, now) {
+  const db = getFirestore();
+  const ref = db.collection("users").doc(uid);
+  let u = null;
+  let kind = null;
+  let at = 0;
+  await db.runTransaction(async (t) => {
+    kind = null;
+    const snap = await t.get(ref);
+    if (!snap.exists) return;
+    u = snap.data();
+    const confirmed = confirmedRecipients(u);
+
+    // Ingen godkänd mottagare kvar efter att den sista slutat ta emot varningar.
+    if (u.orphanAt) {
+      if (confirmed.length > 0 || lastActive(u) > u.orphanAt) {
+        t.update(ref, { orphanAt: FieldValue.delete(), orphanNotified: FieldValue.delete() });
+        return;
+      }
+      if (!u.orphanNotified) {
+        t.update(ref, { orphanNotified: true });
+        kind = "orphan";
+        at = u.orphanAt;
+        return;
+      }
+      if (orphanCanClose(u, now)) kind = "closeOrphan";
+      return;
+    }
+
+    // 30 dagar i följd utan incheckning.
+    const base = silenceBase(u);
+    if (u.silentEnd) {
+      if (u.silentEnd.base !== base) {
+        t.update(ref, { silentEnd: FieldValue.delete() });
+        return;
+      }
+      if (silentCanClose(u, now)) kind = "closeSilent";
+      return;
+    }
+    if (confirmed.length === 0 || !base || isPaused(u, now)) return;
+    if (missedDays(u, localDateString(u, now)) <= SILENT_DAYS) return;
+    t.update(ref, { silentEnd: { base, at: now } });
+    kind = "silent";
+    at = now;
+  });
+  if (!kind) return null;
+
+  if (kind === "closeOrphan") {
+    await closeAccount(uid, "no recipients", (d) => orphanCanClose(d, now), getTransporter, now);
+    return kind;
+  }
+  if (kind === "closeSilent") {
+    await closeAccount(uid, "no check-in", (d) => silentCanClose(d, now), getTransporter, now);
+    return kind;
+  }
+
+  const tx = txV4(u);
+  const owner = await getSenderEmail(uid);
+  const date = dateFor(u, at + CLOSE_DAYS * DAY_MS);
+  if (kind === "orphan") {
+    if (owner !== "-") {
+      await sendMail(getTransporter, owner, tx.v4_orphanOwnerSubject(), withNote(tx, tx.v4_orphanOwnerBody("", date)));
+    }
+    await pushOwner(u, tx.v4_pushOrphan("", date));
+  } else if (kind === "silent") {
+    for (const email of confirmedRecipients(u)) {
+      await sendMail(getTransporter, email, tx.v4_silentRecipSubject(owner), withNote(tx, tx.v4_silentRecipBody(owner, date)));
+    }
+    if (owner !== "-") {
+      await sendMail(getTransporter, owner, tx.v4_silentOwnerSubject(), withNote(tx, tx.v4_silentOwnerBody("", date)));
+    }
+    await pushOwner(u, tx.v4_pushSilent("", date));
+  }
+  console.log("Quiet account", kind, "for user", uid);
+  return kind;
+}

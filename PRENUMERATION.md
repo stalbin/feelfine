@@ -45,3 +45,14 @@ cd ~/feelfine
 firebase deploy --only functions,firestore:rules,hosting
 ```
 Driftsätt när version 1.1.0 släpps. Funktionen `processSubscriptions` ger gratisperioden till alla konton som saknar den, även till dem som inte har uppdaterat appen än.
+
+## Konton som inte används (v7, version 1.1.3+11)
+| Händelse | Vad som händer |
+|---|---|
+| Dag 3 i följd utan incheckning | Varningsmejlet får ett stycke om att mottagaren kan sluta ta emot mejlen. Avregistreringssidan förklarar att kontot raderas när ingen tar emot varningar längre. |
+| Dag 31 utan incheckning | Inga fler varningar. Mottagarna och innehavaren får mejl, och innehavaren får också en push-notis (`silentEnd`). |
+| Den sista godkända mottagaren slutar ta emot varningar | Innehavaren får mejl och en push-notis (`orphanAt`). |
+| 30 dagar efter något av ovanstående, utan att appen har öppnats och utan incheckning | Kontot raderas. Innehavaren och mottagarna får ett sista mejl. |
+| All radering (även i appen och efter 12 månader som pausat) | En eventuell prenumeration sägs upp via Play Developer API (`purchases.subscriptions.cancel`). |
+
+`lastOpenAt` sätts av `subscriptionStatus` varje gång appen startar. Koden finns i `functions/index.js` (avsnittet "v7") och texterna i `functions/texts_v4.js`.
