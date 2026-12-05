@@ -13,7 +13,7 @@ Appen byggs i **Codemagic** (Mac i molnet) från GitHub-repot och laddas upp til
 ## Det du gör (i den här ordningen)
 1. **Apple Developer Program** (99 USD/år): developer.apple.com → Account → Enroll.
 2. **App Store Connect → Appar → +**: ny app, plattform iOS, namn FEEL/FINE (måste vara unikt i App Store), bundle-id `frl.albinsson.feelfine` (registreras först under Certificates, Identifiers & Profiles → Identifiers, med *Push Notifications* och *In-App Purchase* ikryssade). Skriv upp appens **Apple ID** (en siffra).
-3. **Firebase Console → Projektinställningar → Lägg till app → iOS**, bundle-id `frl.albinsson.feelfine`. Ladda ner `GoogleService-Info.plist` och lägg den i `~/feelfine/ios/Runner/`. Säg till, så uppdaterar jag `lib/firebase_options.dart` (iOS-delen saknas i dag, så appen startar inte på iPhone förrän detta är gjort).
+3. ~~Registrera iOS-appen i Firebase~~ **Klart 2026-12-05:** app-id `1:967226356621:ios:ba47b0406bc503f12403c4`, iOS-uppgifterna finns i `lib/firebase_options.dart`.
 4. **Push:** developer.apple.com → Keys → + → *Apple Push Notifications service (APNs)*. Ladda ner `.p8`-filen och ladda upp den i Firebase Console → Projektinställningar → Cloud Messaging → Apple-appkonfiguration (med Key ID och Team ID). Nyckeln hanterar du själv.
 5. **App Store Connect → Användare och åtkomst → Integrationer → App Store Connect API**: skapa en nyckel med rollen *App Manager*. Ladda ner `.p8`-filen (går bara en gång).
 6. **Codemagic** (codemagic.io, logga in med GitHub): lägg till repot `stalbin/feelfine`. Under Teams → Integrations → App Store Connect lägger du in API-nyckeln med namnet `FEELFINE_ASC`. Sätt `APP_STORE_APPLE_ID` i `codemagic.yaml` (jag gör det om du ger mig siffran).
