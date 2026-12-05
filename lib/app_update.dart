@@ -5,6 +5,7 @@
 //   - Om en version släpps med uppdateringsprioritet 5 (sätts via Play
 //     Developer API) blir uppdateringen tvingande.
 import 'package:in_app_update/in_app_update.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 
 import 'main.dart';
@@ -13,6 +14,8 @@ const forcedUpdatePriority = 5;
 bool _checked = false;
 
 Future<void> checkForAppUpdate() async {
+  // Uppdateringsrutan finns bara i Google Play. På iPhone sköter App Store det.
+  if (defaultTargetPlatform != TargetPlatform.android) return;
   if (_checked) return;
   _checked = true;
   try {

@@ -5,6 +5,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalMaterialLocalizations;
@@ -74,7 +75,12 @@ final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
 
 String tr(String key, [Map<String, String> args = const {}]) {
   final l = appLang.value;
-  var s = subStrings[l]?[key] ??
+  // På iPhone används texter som slutar på _ios om de finns (App Store i stället för Google Play).
+  final ios = defaultTargetPlatform == TargetPlatform.iOS;
+  final iosKey = '${key}_ios';
+  final String? iosText = ios ? (subStrings[l]?[iosKey] ?? subStrings['en']?[iosKey]) : null;
+  var s = iosText ??
+      subStrings[l]?[key] ??
       moreStrings[l]?[key] ??
       strings[l]?[key] ??
       extraStrings[l]?[key] ??

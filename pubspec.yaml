@@ -107,7 +107,8 @@ flutter:
 
 flutter_launcher_icons:
   android: true
-  ios: false
+  ios: true
+  remove_alpha_ios: true
   image_path: "assets/icon/feelfine-icon-1024.png"
   adaptive_icon_background: "#009688"
   adaptive_icon_foreground: "assets/icon/feelfine-icon-foreground.png"

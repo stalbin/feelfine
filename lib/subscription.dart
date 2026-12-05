@@ -11,6 +11,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -91,6 +92,10 @@ class SubscriptionService {
   final InAppPurchase _iap = InAppPurchase.instance;
   StreamSubscription<List<PurchaseDetails>>? _listener;
   List<GooglePlayProductDetails> _products = [];
+  // Alla produkter oavsett butik (på iPhone: App Store).
+  List<ProductDetails> _all = [];
+
+  bool get _isIOS => defaultTargetPlatform == TargetPlatform.iOS;
 
   final ValueNotifier<bool> available = ValueNotifier<bool>(false);
   final ValueNotifier<bool> busy = ValueNotifier<bool>(false);
@@ -122,6 +127,7 @@ class SubscriptionService {
   Future<void> loadProducts() async {
     try {
       final r = await _iap.queryProductDetails({subscriptionId});
+      _all = r.productDetails;
       _products = r.productDetails.whereType<GooglePlayProductDetails>().toList();
     } catch (e) {
       debugPrint('queryProductDetails failed: $e');
@@ -148,20 +154,39 @@ class SubscriptionService {
 
   /// Ordinarie pris per år, som Google Play visar det (t.ex. "11,50 kr").
   String get price {
+    if (_isIOS) return _all.isEmpty ? '€1' : _all.first.price;
     final p = _pick(trial: false);
     final o = p == null ? null : _offerOf(p);
     if (o == null || o.pricingPhases.isEmpty) return '€1';
     return o.pricingPhases.last.formattedPrice;
   }
 
-  bool get hasProduct => _pick(trial: false) != null;
+  bool get hasProduct => _isIOS ? _all.isNotEmpty : _pick(trial: false) != null;
 
   /// Startar köpet. Före gratisperiodens slut används erbjudandet med en
   /// gratis månad, så att den första betalningen sker när perioden är slut.
   Future<void> buy(SubInfo info) async {
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null) return;
-    if (_products.isEmpty) await loadProducts();
+    if (_all.isEmpty) await loadProducts();
+    if (_isIOS) {
+      // App Store: introduktionserbjudandet (gratis månad) läggs på automatiskt
+      // för nya prenumeranter. Köpet kopplas till kontot när servern kontrollerar det.
+      if (_all.isEmpty) {
+        message.value = 'sub_unavailable';
+        return;
+      }
+      message.value = null;
+      busy.value = true;
+      try {
+        await _iap.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: _all.first));
+      } catch (e) {
+        debugPrint('buy failed: $e');
+        busy.value = false;
+        message.value = 'sub_error';
+      }
+      return;
+    }
     final now = DateTime.now().millisecondsSinceEpoch;
     final p = _pick(trial: now < info.freeUntil);
     final o = p == null ? null : _offerOf(p);
@@ -188,7 +213,8 @@ class SubscriptionService {
 
   Future<bool> _verify(String token) async {
     try {
-      await _callable('verifySubscription').call({'token': token});
+      await _callable('verifySubscription')
+          .call({'token': token, 'store': _isIOS ? 'app_store' : 'play'});
       return true;
     } catch (e) {
       debugPrint('verifySubscription failed: $e');
@@ -238,8 +264,9 @@ class SubscriptionService {
 
 /// Öppnar prenumerationssidan för FEEL/FINE i Google Play.
 Future<void> openPlaySubscriptions() async {
-  final uri = Uri.parse(
-      'https://play.google.com/store/account/subscriptions?sku=$subscriptionId&package=$packageName');
+  final uri = Uri.parse(defaultTargetPlatform == TargetPlatform.iOS
+      ? 'https://apps.apple.com/account/subscriptions'
+      : 'https://play.google.com/store/account/subscriptions?sku=$subscriptionId&package=$packageName');
   try {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (e) {
