@@ -1,0 +1,452 @@
+BUTIKSTEXTER FÖR FEEL/FINE (Google Play)
+============================================
+
+Titel (högst 30 tecken), samma på alla språk: FEEL/FINE
+
+Standardspråk i Play Console: English (en-US). Lägg till övriga under Store presence > Main store listing > Manage translations.
+
+--------------------------------------------
+English (en-US) – default language
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 71):
+Check in every morning. If you miss it, people you choose get an email.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1148):
+FEEL/FINE is a simple check-in for every morning.
+
+Pick a time and tap "I'm OK" before then. If you haven't checked in on time, FEEL/FINE sends an email to the people you chose, so they can get in touch and make sure you're fine.
+
+How it works
+• Choose your check-in time.
+• Choose one, two or three recipients.
+• Each recipient gets an email and must approve before any warnings are sent.
+• Each recipient chooses: only warnings, or also a short email each time you check in.
+• You get a reminder notification shortly before your deadline.
+• Every warning email contains a link where the recipient can stop receiving warnings.
+• Available in English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Your privacy
+• No ads and no tracking.
+• You can delete your account and all your data in the app at any time.
+
+Good to know
+FEEL/FINE is an everyday helper, not an alarm or emergency service. It does not replace emergency calls or medical alert devices. To send warnings you need an account and an internet connection when you check in. Allow notifications to receive reminders.
+
+--------------------------------------------
+Français (fr-FR)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 75):
+Faites votre check-in chaque matin. Sinon, vos proches reçoivent un e-mail.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1614):
+FEEL/FINE est un check-in simple pour chaque matin.
+
+Choisissez une heure et appuyez sur « Je vais bien » avant celle-ci. Si vous n'avez pas fait votre check-in à temps, FEEL/FINE envoie un e-mail aux personnes que vous avez choisies, afin qu'elles puissent vous contacter et s'assurer que tout va bien.
+
+Comment ça marche
+• Choisissez l'heure de votre check-in.
+• Choisissez un, deux ou trois destinataires.
+• Chaque destinataire reçoit un e-mail et doit accepter avant l'envoi de toute alerte.
+• Chaque destinataire choisit : uniquement les alertes, ou aussi un court e-mail à chacun de vos check-ins.
+• Vous recevez une notification de rappel peu avant l'heure limite.
+• Chaque e-mail d'alerte contient un lien permettant au destinataire de ne plus recevoir d'alertes.
+• Disponible en English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Votre vie privée
+• Aucune publicité et aucun suivi.
+• Vous pouvez à tout moment supprimer votre compte et toutes vos données dans l'application.
+
+Bon à savoir
+FEEL/FINE est une aide du quotidien, pas un système d'alarme ni un service d'urgence. L'application ne remplace pas les appels d'urgence ni les dispositifs d'alerte médicale. Pour que les alertes puissent être envoyées, vous avez besoin d'un compte et d'une connexion Internet lorsque vous faites votre check-in. Autorisez les notifications pour recevoir les rappels.
+
+Note sur la traduction : ce texte a été traduit par une IA. Nous nous excusons pour d'éventuelles erreurs de langue. Écrivez-nous à staffan@albinsson.frl pour les signaler.
+
+--------------------------------------------
+Español (es-ES)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 80):
+Haz tu check-in cada mañana. Si no, las personas que elijas recibirán un correo.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1487):
+FEEL/FINE es un check-in sencillo para cada mañana.
+
+Elige una hora y pulsa «Estoy bien» antes de ella. Si no has hecho el check-in a tiempo, FEEL/FINE envía un correo a las personas que hayas elegido, para que puedan ponerse en contacto contigo y comprobar que estás bien.
+
+Cómo funciona
+• Elige la hora de tu check-in.
+• Elige uno, dos o tres destinatarios.
+• Cada destinatario recibe un correo y debe aceptar antes de que se envíe ningún aviso.
+• Cada destinatario elige: solo los avisos, o también un correo breve cada vez que haces el check-in.
+• Recibes una notificación de recordatorio poco antes de la hora límite.
+• Cada correo de aviso incluye un enlace para que el destinatario deje de recibir avisos.
+• Disponible en English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Tu privacidad
+• Sin anuncios ni seguimiento.
+• Puedes eliminar tu cuenta y todos tus datos en la aplicación en cualquier momento.
+
+Conviene saber
+FEEL/FINE es una ayuda para el día a día, no una alarma ni un servicio de emergencias. No sustituye las llamadas de emergencia ni los dispositivos de alerta médica. Para que se envíen los avisos necesitas una cuenta y conexión a Internet cuando haces el check-in. Permite las notificaciones para recibir los recordatorios.
+
+Nota sobre la traducción: este texto ha sido traducido con IA. Pedimos disculpas por cualquier error de idioma. Escríbenos a staffan@albinsson.frl para indicarlo.
+
+--------------------------------------------
+Deutsch (de-DE)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 72):
+Jeden Morgen einchecken. Sonst erhalten Personen Ihrer Wahl eine E-Mail.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1491):
+FEEL/FINE ist ein einfacher Check-in für jeden Morgen.
+
+Wähle eine Uhrzeit und tippe vorher auf „Mir geht's gut“. Wenn du nicht rechtzeitig eingecheckt hast, sendet FEEL/FINE eine E-Mail an die Personen, die du ausgewählt hast, damit sie sich bei dir melden und prüfen können, ob es dir gut geht.
+
+So funktioniert es
+• Wähle deine Check-in-Uhrzeit.
+• Wähle einen, zwei oder drei Empfänger.
+• Jeder Empfänger erhält eine E-Mail und muss zustimmen, bevor Warnungen gesendet werden.
+• Jeder Empfänger wählt: nur Warnungen oder zusätzlich eine kurze E-Mail bei jedem Check-in.
+• Kurz vor Ablauf der Frist erhältst du eine Erinnerung als Benachrichtigung.
+• Jede Warn-E-Mail enthält einen Link, über den der Empfänger keine Warnungen mehr erhalten kann.
+• Verfügbar in English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Deine Privatsphäre
+• Keine Werbung und kein Tracking.
+• Du kannst dein Konto und alle deine Daten jederzeit in der App löschen.
+
+Gut zu wissen
+FEEL/FINE ist ein Alltagshelfer, kein Alarm- oder Notrufdienst. Die App ersetzt weder Notrufe noch medizinische Notrufgeräte. Damit Warnungen gesendet werden können, brauchst du ein Konto und beim Einchecken eine Internetverbindung. Erlaube Benachrichtigungen, um Erinnerungen zu erhalten.
+
+Hinweis zur Übersetzung: Dieser Text wurde mit KI übersetzt. Wir bitten um Entschuldigung für eventuelle sprachliche Fehler. Schreib uns gern an staffan@albinsson.frl.
+
+--------------------------------------------
+Polski (pl-PL)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 68):
+Zamelduj się każdego ranka. Jeśli nie, wybrane osoby dostaną e-mail.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1491):
+FEEL/FINE to proste meldowanie się każdego ranka.
+
+Wybierz godzinę i przed jej upływem naciśnij „Wszystko w porządku”. Jeśli nie zameldujesz się na czas, FEEL/FINE wyśle e-mail do wybranych przez Ciebie osób, aby mogły się z Tobą skontaktować i sprawdzić, czy wszystko w porządku.
+
+Jak to działa
+• Wybierz godzinę meldowania.
+• Wybierz jednego, dwóch lub trzech odbiorców.
+• Każdy odbiorca otrzymuje e-mail i musi wyrazić zgodę, zanim zostaną wysłane jakiekolwiek alerty.
+• Każdy odbiorca wybiera: tylko alerty albo także krótki e-mail przy każdym zameldowaniu.
+• Krótko przed upływem terminu otrzymasz powiadomienie z przypomnieniem.
+• Każdy e-mail z alertem zawiera link, dzięki któremu odbiorca może przestać otrzymywać alerty.
+• Dostępna w językach: English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Twoja prywatność
+• Bez reklam i bez śledzenia.
+• W każdej chwili możesz usunąć konto i wszystkie swoje dane w aplikacji.
+
+Warto wiedzieć
+FEEL/FINE to codzienny pomocnik, a nie system alarmowy ani służba ratunkowa. Aplikacja nie zastępuje połączeń alarmowych ani medycznych urządzeń alarmowych. Aby można było wysyłać alerty, potrzebujesz konta i połączenia z internetem w chwili meldowania. Zezwól na powiadomienia, aby otrzymywać przypomnienia.
+
+Uwaga o tłumaczeniu: ten tekst został przetłumaczony przez sztuczną inteligencję. Przepraszamy za ewentualne błędy językowe. Napisz do nas na staffan@albinsson.frl.
+
+--------------------------------------------
+Svenska (sv-SE)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 68):
+Checka in varje morgon. Missar du det får personer du valt ett mejl.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1205):
+FEEL/FINE är en enkel incheckning för varje morgon.
+
+Välj ett klockslag och tryck på ”Jag är okej” före det. Om du inte har checkat in i tid skickar FEEL/FINE ett mejl till de personer du har valt, så att de kan höra av sig och se att allt är bra.
+
+Så fungerar det
+• Välj klockslag för incheckningen.
+• Välj en, två eller tre mottagare.
+• Varje mottagare får ett mejl och måste godkänna innan några varningar skickas.
+• Varje mottagare väljer: bara varningar, eller också ett kort mejl varje gång du checkar in.
+• Du får en påminnelse som notis en stund före klockslaget.
+• I varje varningsmejl finns en länk där mottagaren kan sluta få varningar.
+• Finns på English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Din integritet
+• Inga annonser och ingen spårning.
+• Du kan när som helst radera ditt konto och alla dina uppgifter i appen.
+
+Bra att veta
+FEEL/FINE är ett hjälpmedel för vardagen och inget larm- eller nödsystem. Appen ersätter inte nödsamtal eller medicinska hjälpmedel. För att varningsmejlet ska kunna skickas behöver du ha ett konto och en internetanslutning när du checkar in. Tillåt notiser för att få påminnelser.
+
+--------------------------------------------
+Dansk (da-DK)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 75):
+Tjek ind hver morgen. Gør du det ikke, får personer, du har valgt, en mail.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1334):
+FEEL/FINE er en enkel indtjekning hver morgen.
+
+Vælg et tidspunkt, og tryk på “Jeg er OK”, inden det. Hvis du ikke har tjekket ind i tide, sender FEEL/FINE en mail til de personer, du har valgt, så de kan kontakte dig og sikre sig, at du har det godt.
+
+Sådan fungerer det
+• Vælg tidspunktet for din indtjekning.
+• Vælg en, to eller tre modtagere.
+• Hver modtager får en mail og skal godkende, før der sendes advarsler.
+• Hver modtager vælger: kun advarsler eller også en kort mail, hver gang du tjekker ind.
+• Du får en påmindelse som notifikation kort før fristen.
+• Hver advarselsmail indeholder et link, hvor modtageren kan holde op med at modtage advarsler.
+• Findes på English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Dit privatliv
+• Ingen reklamer og ingen sporing.
+• Du kan når som helst slette din konto og alle dine data i appen.
+
+Godt at vide
+FEEL/FINE er en hjælp til hverdagen og ikke et alarm- eller nødsystem. Appen erstatter ikke nødopkald eller medicinske alarmer. For at advarsler kan sendes, skal du have en konto og en internetforbindelse, når du tjekker ind. Tillad notifikationer for at få påmindelser.
+
+Note om oversættelsen: Denne tekst er oversat med AI. Vi beklager eventuelle sprogfejl. Skriv gerne til os på staffan@albinsson.frl.
+
+--------------------------------------------
+Norsk (no-NO)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 77):
+Sjekk inn hver morgen. Gjør du ikke det, får personer du har valgt en e-post.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1325):
+FEEL/FINE er en enkel innsjekking hver morgen.
+
+Velg et tidspunkt og trykk på «Jeg er OK» før det. Hvis du ikke har sjekket inn i tide, sender FEEL/FINE en e-post til personene du har valgt, slik at de kan ta kontakt og forsikre seg om at alt er bra.
+
+Slik fungerer det
+• Velg tidspunkt for innsjekkingen.
+• Velg én, to eller tre mottakere.
+• Hver mottaker får en e-post og må godkjenne før det sendes noen varsler.
+• Hver mottaker velger: bare varsler, eller også en kort e-post hver gang du sjekker inn.
+• Du får en påminnelse som varsel like før fristen.
+• Hver varsel-e-post inneholder en lenke der mottakeren kan slutte å motta varsler.
+• Tilgjengelig på English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Personvernet ditt
+• Ingen reklame og ingen sporing.
+• Du kan når som helst slette kontoen din og alle dataene dine i appen.
+
+Greit å vite
+FEEL/FINE er en hjelp i hverdagen og ikke et alarm- eller nødsystem. Appen erstatter ikke nødanrop eller medisinske alarmer. For at varsler skal kunne sendes, trenger du en konto og internettforbindelse når du sjekker inn. Tillat varsler for å få påminnelser.
+
+Merknad om oversettelsen: Denne teksten er oversatt med KI. Vi beklager eventuelle språkfeil. Skriv gjerne til oss på staffan@albinsson.frl.
+
+--------------------------------------------
+Suomi (fi-FI)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 76):
+Ilmoittaudu joka aamu. Jos unohdat, valitsemasi henkilöt saavat sähköpostin.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1423):
+FEEL/FINE on yksinkertainen ilmoittautuminen joka aamulle.
+
+Valitse kellonaika ja paina ”Olen kunnossa” ennen sitä. Jos et ole ilmoittautunut ajoissa, FEEL/FINE lähettää sähköpostin valitsemillesi henkilöille, jotta he voivat ottaa yhteyttä ja varmistaa, että olet kunnossa.
+
+Näin se toimii
+• Valitse ilmoittautumisen kellonaika.
+• Valitse yksi, kaksi tai kolme vastaanottajaa.
+• Jokainen vastaanottaja saa sähköpostin ja hänen on hyväksyttävä ennen kuin hälytyksiä lähetetään.
+• Jokainen vastaanottaja valitsee: vain hälytykset tai myös lyhyt sähköposti aina, kun ilmoittaudut.
+• Saat muistutusilmoituksen vähän ennen määräaikaa.
+• Jokainen hälytyssähköposti sisältää linkin, jolla vastaanottaja voi lopettaa hälytysten saamisen.
+• Saatavilla kielillä: English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Yksityisyytesi
+• Ei mainoksia eikä seurantaa.
+• Voit milloin tahansa poistaa tilisi ja kaikki tietosi sovelluksessa.
+
+Hyvä tietää
+FEEL/FINE on arjen apuväline, ei hälytys- tai hätäpalvelu. Sovellus ei korvaa hätäpuheluita eikä lääketieteellisiä hälytyslaitteita. Hälytysten lähettämiseen tarvitset tilin ja internetyhteyden ilmoittautuessasi. Salli ilmoitukset saadaksesi muistutuksia.
+
+Huomautus käännöksestä: Tämä teksti on käännetty tekoälyllä. Pahoittelemme mahdollisia kielivirheitä. Voit kertoa niistä osoitteeseen staffan@albinsson.frl.
+
+--------------------------------------------
+Português – Brasil (pt-BR)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 75):
+Faça check-in toda manhã. Se esquecer, quem você escolheu recebe um e-mail.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1463):
+O FEEL/FINE é um check-in simples para toda manhã.
+
+Escolha um horário e toque em “Estou bem” antes dele. Se você não fizer o check-in a tempo, o FEEL/FINE envia um e-mail às pessoas que você escolheu, para que elas possam entrar em contato e ver se está tudo bem.
+
+Como funciona
+• Escolha o horário do seu check-in.
+• Escolha um, dois ou três destinatários.
+• Cada destinatário recebe um e-mail e precisa aprovar antes de qualquer aviso ser enviado.
+• Cada destinatário escolhe: somente avisos ou também um e-mail curto a cada check-in.
+• Você recebe uma notificação de lembrete pouco antes do horário limite.
+• Todo e-mail de aviso contém um link para o destinatário deixar de receber avisos.
+• Disponível em English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Sua privacidade
+• Sem anúncios e sem rastreamento.
+• Você pode excluir sua conta e todos os seus dados no aplicativo a qualquer momento.
+
+Bom saber
+O FEEL/FINE é um ajudante do dia a dia, não um alarme nem um serviço de emergência. Ele não substitui chamadas de emergência nem dispositivos de alerta médico. Para que os avisos sejam enviados, você precisa de uma conta e de conexão com a internet ao fazer o check-in. Permita as notificações para receber os lembretes.
+
+Nota sobre a tradução: este texto foi traduzido por IA. Pedimos desculpas por eventuais erros de idioma. Escreva para staffan@albinsson.frl para nos avisar.
+
+--------------------------------------------
+Italiano (it-IT)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 74):
+Fai il check-in ogni mattina. Se lo salti, chi hai scelto riceve un'email.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1464):
+FEEL/FINE è un check-in semplice per ogni mattina.
+
+Scegli un orario e tocca «Sto bene» prima di quell'ora. Se non hai fatto il check-in in tempo, FEEL/FINE invia un'email alle persone che hai scelto, così possono contattarti e assicurarsi che vada tutto bene.
+
+Come funziona
+• Scegli l'orario del tuo check-in.
+• Scegli uno, due o tre destinatari.
+• Ogni destinatario riceve un'email e deve approvare prima che venga inviato qualsiasi avviso.
+• Ogni destinatario sceglie: solo avvisi oppure anche una breve email a ogni check-in.
+• Ricevi una notifica di promemoria poco prima della scadenza.
+• Ogni email di avviso contiene un link con cui il destinatario può smettere di riceverli.
+• Disponibile in English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+La tua privacy
+• Nessuna pubblicità e nessun tracciamento.
+• Puoi eliminare il tuo account e tutti i tuoi dati nell'app in qualsiasi momento.
+
+Da sapere
+FEEL/FINE è un aiuto per la vita quotidiana, non un sistema di allarme né un servizio di emergenza. Non sostituisce le chiamate di emergenza né i dispositivi di allarme medico. Per poter inviare gli avvisi servono un account e una connessione a internet quando fai il check-in. Consenti le notifiche per ricevere i promemoria.
+
+Nota sulla traduzione: questo testo è stato tradotto con l'IA. Ci scusiamo per eventuali errori di lingua. Scrivici a staffan@albinsson.frl per segnalarli.
+
+--------------------------------------------
+Українська (uk)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 67):
+Щоранку робіть check-in. Якщо ні — обрані вами люди отримають лист.
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 1425):
+FEEL/FINE — це простий щоденний check-in.
+
+Оберіть час і натисніть «Я в порядку» до його настання. Якщо ви не зробили check-in вчасно, FEEL/FINE надішле лист людям, яких ви обрали, щоб вони могли зв'язатися з вами й переконатися, що все гаразд.
+
+Як це працює
+• Оберіть час check-in.
+• Оберіть одного, двох або трьох одержувачів.
+• Кожен одержувач отримує лист і має погодитися, перш ніж буде надіслано будь-яке сповіщення.
+• Кожен одержувач обирає: лише сповіщення або також короткий лист щоразу, коли ви робите check-in.
+• Незадовго до кінцевого часу ви отримаєте нагадування у вигляді сповіщення.
+• Кожен лист-сповіщення містить посилання, за яким одержувач може припинити їх отримання.
+• Доступно мовами: English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
+
+Ваша конфіденційність
+• Без реклами та відстеження.
+• Ви можете будь-коли видалити обліковий запис і всі свої дані в застосунку.
+
+Важливо знати
+FEEL/FINE — це помічник на кожен день, а не сигналізація чи екстрена служба. Він не замінює екстрені виклики чи медичні сигналізації. Щоб сповіщення можна було надіслати, потрібні обліковий запис і підключення до інтернету під час check-in. Дозвольте сповіщення, щоб отримувати нагадування.
+
+Примітка: цей переклад виконано за допомогою ШІ. Просимо вибачення за можливі мовні помилки. Напишіть нам на staffan@albinsson.frl, щоб повідомити про них.
+
+--------------------------------------------
+日本語 (ja-JP)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 28):
+毎朝チェックイン。忘れると、選んだ人にメールが届きます。
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 721):
+FEEL/FINE は、毎朝のシンプルなチェックインアプリです。
+
+時刻を決めて、その時刻までに「元気です」をタップしてください。時間までにチェックインしなかった場合、FEEL/FINE があなたが選んだ人にメールを送り、連絡を取って無事かどうかを確認してもらえます。
+
+使い方
+• チェックインの時刻を選びます。
+• 受信者を1人、2人、または3人選びます。
+• 受信者にメールが届き、承認しないかぎり通知は送られません。
+• 受信者ごとに選べます：通知のみ、またはチェックインのたびに短いメールも受け取る。
+• 期限の少し前に、リマインダー通知が届きます。
+• 通知メールには、受信者が通知を停止できるリンクがあります。
+• 対応言語：English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文。
+
+プライバシー
+• 広告も、追跡もありません。
+• アプリ内で、いつでもアカウントとすべてのデータを削除できます。
+
+ご注意
+FEEL/FINE は日常のためのお助けアプリであり、警報や緊急サービスではありません。緊急通報や医療用の通報装置の代わりにはなりません。通知を送るには、アカウントと、チェックイン時のインターネット接続が必要です。リマインダーを受け取るには、通知を許可してください。
+
+注：この翻訳はAIによるものです。不自然な表現がありましたら、お詫び申し上げます。ご指摘は staffan@albinsson.frl までお寄せください。
+
+--------------------------------------------
+中文（简体）(zh-CN)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 23):
+每天早晨签到。忘记签到，您选择的人会收到邮件。
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 574):
+FEEL/FINE 是一款简单的每日早晨签到应用。
+
+选择一个时间，并在此之前点击“我很好”。如果您没有按时签到，FEEL/FINE 会向您选择的人发送邮件，让他们可以联系您，确认您平安无事。
+
+使用方法
+• 选择您的签到时间。
+• 选择一位、两位或三位收件人。
+• 每位收件人都会收到一封邮件，必须先同意，才会发送任何提醒。
+• 每位收件人可选择：仅接收提醒，或在您每次签到时也收到简短邮件。
+• 截止时间前不久，您会收到提醒通知。
+• 每封提醒邮件都包含一个链接，收件人可以通过它停止接收提醒。
+• 支持语言：English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文。
+
+您的隐私
+• 没有广告，也没有跟踪。
+• 您可以随时在应用中删除账户和所有数据。
+
+请注意
+FEEL/FINE 是日常生活的小帮手，不是警报或紧急服务。它不能替代紧急呼叫或医疗警报设备。要发送提醒，您需要一个账户，并在签到时连接互联网。请允许通知，以便收到提醒。
+
+说明：此翻译由 AI 完成。如有语言错误，敬请谅解。欢迎通过 staffan@albinsson.frl 告诉我们。
+
+--------------------------------------------
+中文（繁體）(zh-TW)
+--------------------------------------------
+
+KORT BESKRIVNING (högst 80 tecken, nu 23):
+每天早晨簽到。忘記簽到，您選擇的人會收到郵件。
+
+LÅNG BESKRIVNING (högst 4000 tecken, nu 580):
+FEEL/FINE 是一款簡單的每日早晨簽到應用程式。
+
+選擇一個時間，並在此之前點選「我很好」。如果您沒有按時簽到，FEEL/FINE 會寄送郵件給您選擇的人，讓他們可以與您聯絡，確認您平安無事。
+
+使用方式
+• 選擇您的簽到時間。
+• 選擇一位、兩位或三位收件者。
+• 每位收件者都會收到一封郵件，必須先同意，才會寄送任何提醒。
+• 每位收件者可選擇：僅接收提醒，或在您每次簽到時也收到簡短郵件。
+• 截止時間前不久，您會收到提醒通知。
+• 每封提醒郵件都包含一個連結，收件者可以透過它停止接收提醒。
+• 支援語言：English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文。
+
+您的隱私
+• 沒有廣告，也沒有追蹤。
+• 您可以隨時在應用程式中刪除帳號和所有資料。
+
+請注意
+FEEL/FINE 是日常生活的小幫手，不是警報或緊急服務。它不能取代緊急通話或醫療警報裝置。要寄送提醒，您需要一個帳號，並在簽到時連接網際網路。請允許通知，以便收到提醒。
+
+說明：此翻譯由 AI 完成。如有語言錯誤，敬請見諒。歡迎透過 staffan@albinsson.frl 告訴我們。
