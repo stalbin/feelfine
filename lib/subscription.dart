@@ -66,8 +66,13 @@ class SubInfo {
   int get until => math.max(freeUntil, paidUntil);
   int get pauseAt => until + _graceDays * _dayMs;
   int get deleteAt => pauseAt + _deleteDays * _dayMs;
-  int get subscribeFrom => _addMonths(freeUntil, -1);
-  int get firstPopupAt => _addMonths(freeStart, 1);
+  // En månads gratisperiod: popup en vecka in och en vecka före slutet.
+  // Äldre konton med sex månader: efter en månad och en månad före slutet.
+  bool get _shortTrial => freeUntil - freeStart < 60 * _dayMs;
+  int get subscribeFrom =>
+      _shortTrial ? freeUntil - 7 * _dayMs : _addMonths(freeUntil, -1);
+  int get firstPopupAt =>
+      _shortTrial ? freeStart + 7 * _dayMs : _addMonths(freeStart, 1);
 
   bool isPaid(int now) => paidUntil > now;
 
@@ -281,7 +286,7 @@ void openSubscriptionScreen(BuildContext context) {
   );
 }
 
-// Visar popuperna efter en månad och fem månader, en gång var.
+// Visar informationspopupen (m1) och prenumerationspopupen (m5), en gång var.
 Future<void> maybeShowSubscriptionPopup(
     BuildContext context, Map<String, dynamic> data) async {
   final info = SubInfo.fromData(data);

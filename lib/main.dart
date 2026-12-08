@@ -984,7 +984,7 @@ class _HomeScreenState extends State<HomeScreen> {
             });
           }
 
-          // v5: popup efter en och fem månader (en gång var).
+          // v5: popuper under gratisperioden (en gång var).
           if (!_popupChecked && data['freeUntil'] != null) {
             _popupChecked = true;
             WidgetsBinding.instance.addPostFrameCallback((_) {

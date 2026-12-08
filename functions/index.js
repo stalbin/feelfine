@@ -1038,8 +1038,9 @@ exports.sendReminders = onSchedule(
       );
 
 // ---------------------------------------------------------------
-// v5: prenumeration. Gratis i sex månader från första start av den
-// här versionen, sedan €1 per år via Google Play.
+// v5: prenumeration. Gratis i en månad från första start av den
+// här versionen, sedan €1 per år via Google Play. Konton som redan fått
+// sex månader (före december 2026) behåller sitt slutdatum.
 //   ok    – gratisperiod eller betald prenumeration gäller
 //   grace – har gått ut: varningar skickas i 30 dagar till
 //   idle  – bevakningen är pausad, inga varningar eller påminnelser
@@ -1055,7 +1056,7 @@ const { GoogleAuth } = require("google-auth-library");
 const PACKAGE_NAME = "frl.albinsson.feelfine";
 const SUB_ID = "feelfine_yearly";
 const RTDN_TOPIC = "play-billing";
-const FREE_MONTHS = 6;
+const FREE_MONTHS = 1;
 const GRACE_DAYS = 30;
 const DELETE_DAYS = 365;
 
@@ -1067,6 +1068,20 @@ function addMonths(ms, n) {
   const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
   d.setUTCDate(Math.min(day, last));
   return d.getTime();
+}
+
+// Korta gratisperioder (en månad) får påminnelser en vecka in och en vecka
+// före slutet. Äldre konton med sex månader behåller sina tider:
+// efter en månad och en månad före slutet.
+const NOTICE_DAYS = 7;
+function isShortTrial(u) {
+  return u.freeUntil - u.freeStart < 60 * DAY_MS;
+}
+function firstNoticeAt(u) {
+  return isShortTrial(u) ? u.freeStart + NOTICE_DAYS * DAY_MS : addMonths(u.freeStart, 1);
+}
+function subscribeFrom(u) {
+  return isShortTrial(u) ? u.freeUntil - NOTICE_DAYS * DAY_MS : addMonths(u.freeUntil, -1);
 }
 
 function paidUntil(u) {
@@ -1238,7 +1253,8 @@ async function processSubscription(uid, getTransporter, now) {
   return action;
 }
 
-// Push-notiser i telefonen efter en månad och fem månader av gratisperioden.
+// Push-notiser i telefonen under gratisperioden: en informationsnotis (m1)
+// och en påminnelse om att prenumerera inför slutet (m5).
 // Varje notis skickas en gång; markeringen sparas innan den skickas.
 async function sendTrialPush(uid, now) {
   const db = getFirestore();
@@ -1253,8 +1269,8 @@ async function sendTrialPush(uid, now) {
     if (!u.freeStart || !u.freeUntil || now >= u.freeUntil || paidUntil(u) > now) return;
     if (!hasTokens(u)) return;
     const done = u.subPush || {};
-    if (!done.m5 && now >= addMonths(u.freeUntil, -1)) kind = "m5";
-    else if (!done.m1 && !done.m5 && now >= addMonths(u.freeStart, 1)) kind = "m1";
+    if (!done.m5 && now >= subscribeFrom(u)) kind = "m5";
+    else if (!done.m1 && !done.m5 && now >= firstNoticeAt(u)) kind = "m1";
     if (!kind) return;
     const mark = kind === "m5" ? { m1: true, m5: true } : { m1: true };
     t.set(ref, { subPush: Object.assign({}, done, mark) }, { merge: true });
