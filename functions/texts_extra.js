@@ -7,7 +7,7 @@ module.exports = {
     reqSubject: (s) => `${APP}: vill du få varningar om ${s}?`,
     reqBody: (s, yes, no) =>
       `Hej!\n\n` +
-      `${s} har angett din mejladress i appen ${APP}. Om ${s} inte checkar in i appen före ett valt klockslag kan appen skicka ett varningsmejl till dig, så att du kan höra av dig och se att allt är bra.\n\n` +
+      `${s} har angett din mejladress i appen ${APP}. Om ${s} inte checkar in i appen före ett valt klockslag kan appen skicka ett varningsmejl till dig så att du kan höra av dig och se att allt är bra.\n\n` +
       `Vill du få sådana varningar?\n\n` +
       `Ja, jag godkänner:\n${yes}\n\n` +
       `Nej tack:\n${no}\n\n` +

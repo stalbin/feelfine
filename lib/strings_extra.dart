@@ -54,7 +54,7 @@ const Map<String, Map<String, String>> extraStrings = {
     "throttle": "Vänta en halv minut innan du skickar nya förfrågningar.",
     "delete_btn": "Radera mitt konto",
     "delete_title": "Radera konto?",
-    "delete_text": "Ditt konto och alla dina uppgifter raderas permanent. Det går inte att ångra, och inga varningsmejl skickas längre. Skriv ditt lösenord för att bekräfta.",
+    "delete_text": "Ditt konto och alla dina uppgifter raderas permanent. Det går inte att ångra och inga varningsmejl skickas längre. Skriv ditt lösenord för att bekräfta.",
     "password": "Lösenord",
     "cancel": "Avbryt",
     "delete": "Radera",

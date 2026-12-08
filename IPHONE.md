@@ -7,7 +7,7 @@ Appen byggs i **Codemagic** (Mac i molnet) från GitHub-repot och laddas upp til
 - Push-behörighet (`ios/Runner/Runner.entitlements`, `aps-environment`) och bakgrundsläge för push.
 - Krypteringsfrågan besvarad i `Info.plist` (`ITSAppUsesNonExemptEncryption` = false).
 - Uppdateringsrutan körs bara på Android.
-- Prenumerationen: köp via App Store på iPhone (introduktionserbjudandet läggs på automatiskt), länk till App Stores prenumerationssida, och egna texter med App Store i stället för Google Play (`*_ios` i `lib/strings_sub.dart`).
+- Prenumerationen: köp via App Store på iPhone (introduktionserbjudandet läggs på automatiskt), länk till App Stores prenumerationssida och egna texter med App Store i stället för Google Play (`*_ios` i `lib/strings_sub.dart`).
 - `codemagic.yaml`: arbetsflödet `ios-testflight`.
 
 ## Det du gör (i den här ordningen)

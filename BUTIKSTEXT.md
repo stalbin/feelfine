@@ -9,7 +9,7 @@ Grundprinciper för texten:
 ---
 
 ## Svenska (sv-SE)
-Passar för dig som bor ensam, till exempel om du har hemtjänst eller trygghetslarm. Dina mottagare får veta om du inte har checkat in, även de dagar då ingen kommer på besök. Mottagare kan vara anhöriga, vänner eller grannar, eller din hemtjänst om ni har kommit överens om det. FEEL/FINE är ett komplement till trygghetslarm, inte en ersättning: varningen skickas först när tiden för incheckning har passerat.
+Passar för dig som bor ensam, till exempel om du har hemtjänst eller trygghetslarm. Dina mottagare får veta om du inte har checkat in, även de dagar då ingen kommer på besök. Mottagare kan vara anhöriga, vänner eller grannar eller din hemtjänst om ni har kommit överens om det. FEEL/FINE är ett komplement till trygghetslarm, inte en ersättning: varningen skickas först när tiden för incheckning har passerat.
 
 ## English (en-US / en-GB)
 Ideal if you live alone, for example if you receive home care or have a personal alarm. Your recipients are told if you have not checked in, even on days when no one visits. Recipients can be family, friends or neighbours, or your home care service if you have agreed on it together. FEEL/FINE complements a personal alarm but does not replace it: the warning is only sent once your check-in time has passed.

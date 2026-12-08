@@ -32,19 +32,19 @@ FEEL/FINE is free for the first month. After that it costs €1 per year as a su
 === Svenska (sv-SE) ===
 FEEL/FINE är en enkel incheckning varje morgon.
 
-Välj ett klockslag och tryck på "Jag är okej" före det. Om du inte har checkat in i tid skickar FEEL/FINE ett mejl till dem du har valt, så att de kan höra av sig och se att allt är bra.
+Välj ett klockslag och tryck på "Jag är okej" före det. Om du inte har checkat in i tid skickar FEEL/FINE ett mejl till dem du har valt så att de kan höra av sig och se att allt är bra.
 
 Så fungerar det
 • Välj tid för incheckningen.
 • Välj en, två eller tre mottagare.
 • Varje mottagare får ett mejl och måste godkänna innan några varningar skickas.
-• Varje mottagare väljer: bara varningar, eller också ett kort mejl varje gång du checkar in.
+• Varje mottagare väljer: bara varningar eller också ett kort mejl varje gång du checkar in.
 • Du får en påminnelse som notis strax före din tid.
 • Varje varningsmejl innehåller en länk där mottagaren kan sluta ta emot varningar.
 • Finns på English, Français, Español, Deutsch, Polski, Svenska, Dansk, Norsk, Suomi, Português, Italiano, Українська, 日本語, 简体中文, 繁體中文.
 
 För vem
-Passar för dig som bor ensam, till exempel om du har hemtjänst eller trygghetslarm. Dina mottagare får veta om du inte har checkat in, även de dagar då ingen kommer på besök. Mottagare kan vara anhöriga, vänner eller grannar, eller din hemtjänst om ni har kommit överens om det.
+Passar för dig som bor ensam, till exempel om du har hemtjänst eller trygghetslarm. Dina mottagare får veta om du inte har checkat in, även de dagar då ingen kommer på besök. Mottagare kan vara anhöriga, vänner eller grannar eller din hemtjänst om ni har kommit överens om det.
 
 Din integritet
 • Ingen reklam och ingen spårning.
