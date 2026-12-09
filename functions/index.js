@@ -1177,6 +1177,12 @@ async function removeSubscriptionRecords(uid) {
 
 // Byter fas och skickar mejl och notiser. Fasen sparas innan något skickas,
 // så att samma mejl inte går ut två gånger.
+// Texterna nämner Google Play. För App Store-köp tas de stycken bort som bara gäller Google Play.
+function forStore(u, text) {
+  if (!(u && u.sub && u.sub.store === "app_store")) return text;
+  return text.split("\n\n").filter((p) => !/Google Play|Play Store|Play Butik/.test(p)).join("\n\n");
+}
+
 async function processSubscription(uid, getTransporter, now) {
   const db = getFirestore();
   const ref = db.collection("users").doc(uid);
@@ -1237,7 +1243,7 @@ async function processSubscription(uid, getTransporter, now) {
     }
   } else if (action === "delete") {
     if (owner !== "-") {
-      await sendMail(getTransporter, owner, tx.sub_deletedOwnerSubject(), withNote(tx, tx.sub_deletedOwnerBody(owner)));
+      await sendMail(getTransporter, owner, tx.sub_deletedOwnerSubject(), withNote(tx, forStore(u, tx.sub_deletedOwnerBody(owner))));
     }
     await cancelPlaySubscription(u, uid);
     await ref.delete();
@@ -1411,6 +1417,89 @@ async function syncPurchase(token, expectUid, now) {
   return uid;
 }
 
+// ---- App Store (iPhone) ----
+const appstore = require("./appstore");
+
+// Kontrollerar en App Store-transaktion (JWS från StoreKit 2 eller från en avisering) och sparar den på
+// rätt konto. Kontot tas från appen (expectUid) eller från en tidigare kontroll av samma köp.
+async function syncApplePurchase(jws, expectUid, now, renewal) {
+  const tx = appstore.verifyJws(jws);
+  if (tx.bundleId !== PACKAGE_NAME) throw new HttpsError("invalid-argument", "wrong-app");
+  if (tx.productId !== SUB_ID) throw new HttpsError("invalid-argument", "wrong-product");
+  const orig = String(tx.originalTransactionId || "");
+  if (!orig) throw new HttpsError("invalid-argument", "no-transaction");
+  const db = getFirestore();
+  const keyRef = db.collection("subTokens").doc(tokenKey("apple:" + orig));
+  let uid = expectUid || null;
+  if (!uid) {
+    const k = await keyRef.get();
+    if (k.exists) uid = k.data().uid;
+  }
+  if (!uid) return null;
+  const ref = db.collection("users").doc(uid);
+  await db.runTransaction(async (t) => {
+    const snap = await t.get(ref);
+    const k = await t.get(keyRef);
+    if (k.exists && k.data().uid !== uid) throw new HttpsError("permission-denied", "other-account");
+    if (!snap.exists) return;
+    const old = snap.data().sub;
+    const sub = appstore.subFromApple(tx, renewal, old, now);
+    sub.signedAt = Number(tx.signedDate) || now;
+    // Samma köp: det senast signerade gäller (aviseringar kan komma i fel ordning). Annat köp: det som gäller längst.
+    const same = old && old.store === "app_store" && old.token === sub.token;
+    if (!old || (same ? sub.signedAt >= (old.signedAt || 0) : sub.expiry >= (old.expiry || 0))) {
+      t.set(ref, { sub }, { merge: true });
+    }
+    if (!k.exists) t.set(keyRef, { uid, createdAt: now, store: "app_store" });
+  });
+  return uid;
+}
+
+// Aviseringar från App Store (förnyelse, uppsägning, misslyckad betalning, återbetalning ...).
+// Adressen läggs in i App Store Connect, för både Production och Sandbox (version 2).
+exports.appStoreNotification = onRequest(
+  { region: REGION, secrets: SECRETS },
+  async (req, res) => {
+    if (req.method !== "POST") {
+      res.status(405).send("POST only");
+      return;
+    }
+    let n;
+    try {
+      n = appstore.verifyJws(req.body && req.body.signedPayload);
+    } catch (err) {
+      console.error("appStoreNotification: bad payload", err.message || err);
+      res.status(400).send("bad payload");
+      return;
+    }
+    const d = n.data || {};
+    if (n.notificationType === "TEST") {
+      console.log("App Store test notification received", d.environment);
+      res.status(200).send("ok");
+      return;
+    }
+    if (d.bundleId && d.bundleId !== PACKAGE_NAME) {
+      res.status(200).send("other app");
+      return;
+    }
+    const now = Date.now();
+    try {
+      let renewal = null;
+      if (d.signedRenewalInfo) renewal = appstore.verifyJws(d.signedRenewalInfo);
+      if (d.signedTransactionInfo) {
+        const uid = await syncApplePurchase(d.signedTransactionInfo, null, now, renewal);
+        if (uid) await processSubscription(uid, lazyTransporter, now);
+        else console.log("appStoreNotification: no account yet for", n.notificationType);
+      }
+      res.status(200).send("ok");
+    } catch (err) {
+      console.error("appStoreNotification failed", n.notificationType, err);
+      // 500 gör att Apple försöker igen senare.
+      res.status(500).send("error");
+    }
+  }
+);
+
 let sharedTransporter = null;
 function lazyTransporter() {
   if (!sharedTransporter) sharedTransporter = makeTransporter();
@@ -1454,17 +1543,19 @@ exports.verifySubscription = onCall(
   async (request) => {
     if (!request.auth) throw new HttpsError("unauthenticated", "unauthenticated");
     const token = request.data && request.data.token;
-    if (typeof token !== "string" || token.length < 10 || token.length > 4096) {
+    const apple = request.data && request.data.store === "app_store";
+    if (typeof token !== "string" || token.length < 10 || token.length > (apple ? 16384 : 4096)) {
       throw new HttpsError("invalid-argument", "token");
     }
     const uid = request.auth.uid;
     const now = Date.now();
     try {
-      await syncPurchase(token, uid, now);
+      if (apple) await syncApplePurchase(token, uid, now, null);
+      else await syncPurchase(token, uid, now);
     } catch (err) {
       if (err instanceof HttpsError) throw err;
-      console.error("verifySubscription failed for", uid, err);
-      throw new HttpsError("unavailable", "play-api");
+      console.error("verifySubscription failed for", uid, apple ? "(App Store)" : "(Play)", err.message || err);
+      throw new HttpsError(apple ? "invalid-argument" : "unavailable", apple ? "app-store" : "play-api");
     }
     await processSubscription(uid, lazyTransporter, now);
     const snap = await getFirestore().collection("users").doc(uid).get();
@@ -1512,7 +1603,8 @@ exports.processSubscriptions = onSchedule(
         const s = u.sub;
         // Kontrollera köp som snart går ut eller förnyas, så att påminnelsen
         // inte skickas för en prenumeration som redan har sagts upp.
-        if (s && s.token && s.expiry < now + (RENEW_NOTICE_DAYS + 1) * DAY_MS &&
+        // App Store-köp uppdateras av Apples aviseringar (appStoreNotification) och när appen startar.
+        if (s && s.token && s.store !== "app_store" && s.expiry < now + (RENEW_NOTICE_DAYS + 1) * DAY_MS &&
             now - (s.checkedAt || 0) > 6 * 60 * 60 * 1000) {
           try {
             await syncPurchase(s.token, doc.id, now);
@@ -1606,6 +1698,8 @@ function lastActive(u) {
 async function cancelPlaySubscription(u, uid) {
   const s = u && u.sub;
   if (!s || !s.token || !s.autoRenew || !s.expiry || s.expiry <= Date.now()) return false;
+  // En prenumeration i App Store kan bara användaren själv säga upp (Inställningar → namnet → Prenumerationer).
+  if (s.store === "app_store") return false;
   try {
     const client = await playAuth.getClient();
     await client.request({

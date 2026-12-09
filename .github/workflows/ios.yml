@@ -3,7 +3,7 @@
 # Kräver secrets i det här repot: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (App Store Connect API-nyckel, Team Key med
 # rollen Admin) och ASC_TEAM_ID – samma värden som i de andra app-repona. Signeringen sköts av Xcode med Apples
 # molncertifikat. Byggnumret är körningens nummer; versionen kommer från pubspec.yaml.
-# Skärmbilder för App Store (6,9" och medium, engelska och svenska) hamnar under "Artifacts": ios-skarmbilder.
+# Skärmbilder för App Store (iPhone 6,9" och medium, iPad 13", engelska och svenska) hamnar under "Artifacts": ios-skarmbilder.
 name: Bygg iPhone-appen
 
 on:
@@ -170,6 +170,39 @@ jobs:
             for f in skarmbilder/butik-$L/*.png; do
               sips -z 2622 1206 "$f" --out "skarmbilder/butik-medium-$L/$(basename "$f")" > /dev/null
             done
+          done
+          # iPad 13" (2064×2752): appen stöder iPad, så App Store kräver de bilderna också
+          xcrun simctl shutdown "$UDID" || true
+          IPAD=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          d = json.load(sys.stdin)["devices"]
+          def ver(k):
+              return [int(x) for x in re.findall(r"\d+", k.split("iOS")[-1])] if "iOS" in k else []
+          pads = sorted((ver(k), x["name"], x["udid"]) for k, v in d.items() if "iOS" in k for x in v
+                        if x["name"].startswith("iPad Pro 13"))
+          if not pads: sys.exit("Ingen iPad Pro 13-simulator")
+          print(pads[-1][2]); print(pads[-1][1], pads[-1][0], file=sys.stderr)')
+          UDID=$IPAD
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          DATA=$(xcrun simctl get_app_container "$UDID" $APP data)
+          mkdir -p "$DATA/tmp"
+          for L in en sv; do
+            case $L in en) LOC=en_US ;; sv) LOC=sv_SE ;; esac
+            xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array $L
+            xcrun simctl spawn "$UDID" defaults write -g AppleLocale $LOC
+            mkdir -p skarmbilder/butik-ipad-$L
+            if [ $L = en ]; then
+              echo home > "$DATA/tmp/feelfine_shot.txt"
+              xcrun simctl launch "$UDID" $APP
+              sleep 90
+            fi
+            shoot butik-ipad-$L/1-start home
+            shoot butik-ipad-$L/2-incheckad checked
+            shoot butik-ipad-$L/3-installningar settings
+            shoot butik-ipad-$L/4-inloggning login
           done
           for f in skarmbilder/*/*.png; do
             echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/ {printf "%s ", $2}')"
