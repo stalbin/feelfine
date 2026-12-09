@@ -1,11 +1,12 @@
 
+import 'dart:io' show Platform;
 import 'dart:ui' show PlatformDispatcher;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform, kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     hide GlobalMaterialLocalizations;
@@ -476,6 +477,33 @@ class LanguagePicker extends StatelessWidget {
 // ---------------------------------------------------------------
 void main() => runApp(const FeelFineApp());
 
+// Skärmbildsläge för App Store-bilderna: bara i debug-byggen (simulatorn), styrs av miljövariabeln FEELFINE_SHOT
+// (home, checked, settings eller login; sätts med SIMCTL_CHILD_FEELFINE_SHOT). Visar exempeldata utan Firebase.
+final String shotMode =
+    kDebugMode ? (Platform.environment['FEELFINE_SHOT'] ?? '') : '';
+
+Map<String, dynamic> shotData({required bool checkedIn}) => {
+      'deadline': 540,
+      'emails': ['anna@example.com', 'erik@example.com'],
+      'recipients': [
+        {'email': 'anna@example.com', 'status': 'confirmed', 'mode': 'all'},
+        {'email': 'erik@example.com', 'status': 'confirmed', 'mode': 'missed'},
+      ],
+      if (checkedIn) 'lastCheckin': todayKey(),
+    };
+
+Widget shotScreen() {
+  switch (shotMode) {
+    case 'login':
+      return const LoginScreen();
+    case 'settings':
+      return const SettingsScreen(
+          deadline: 540, emails: ['anna@example.com', 'erik@example.com']);
+    default:
+      return HomeScreen(data: shotData(checkedIn: shotMode == 'checked'));
+  }
+}
+
 Future<void> initApp() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
@@ -494,7 +522,8 @@ class FeelFineApp extends StatelessWidget {
         supportedLocales: [for (final c in supportedLangs) localeFor(c)],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
-        home: const StartupGate(),
+        debugShowCheckedModeBanner: false,
+        home: shotMode.isNotEmpty ? shotScreen() : const StartupGate(),
       ),
     );
   }
@@ -908,7 +937,9 @@ String statusLabel(String s, [String mode = '']) {
 // Startsida
 // ---------------------------------------------------------------
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  // Exempeldata i skärmbildsläget (då används inte Firebase).
+  final Map<String, dynamic>? data;
+  const HomeScreen({super.key, this.data});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -921,6 +952,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.data != null) return;
     setupPush();
     // v5: gratisperiod, köp som ska återställas och prenumerationsstatus.
     SubscriptionService.instance.start();
@@ -950,6 +982,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.data != null) {
+      return LangBuilder(builder: (context) => _home(context, widget.data!));
+    }
     return LangBuilder(
       builder: (context) => StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
         stream: userDoc().snapshots(),
@@ -991,6 +1026,13 @@ class _HomeScreenState extends State<HomeScreen> {
               if (mounted) maybeShowSubscriptionPopup(context, data);
             });
           }
+          return _home(context, data);
+        },
+      ),
+    );
+  }
+
+  Widget _home(BuildContext context, Map<String, dynamic> data) {
           final banner = subscriptionBanner(context, data);
 
           final int deadline = data['deadline'] ?? 540; // 09:00
@@ -1087,9 +1129,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           );
-        },
-      ),
-    );
   }
 }
 
