@@ -1,5 +1,5 @@
 
-import 'dart:io' show Platform;
+import 'dart:io' show Directory, File, Platform;
 import 'dart:ui' show PlatformDispatcher;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -477,10 +477,23 @@ class LanguagePicker extends StatelessWidget {
 // ---------------------------------------------------------------
 void main() => runApp(const FeelFineApp());
 
-// Skärmbildsläge för App Store-bilderna: bara i debug-byggen (simulatorn), styrs av miljövariabeln FEELFINE_SHOT
-// (home, checked, settings eller login; sätts med SIMCTL_CHILD_FEELFINE_SHOT). Visar exempeldata utan Firebase.
-final String shotMode =
-    kDebugMode ? (Platform.environment['FEELFINE_SHOT'] ?? '') : '';
+// Skärmbildsläge för App Store-bilderna: bara i debug-byggen (simulatorn). Läget (home, checked, settings eller
+// login) står i filen feelfine_shot.txt i appens tmp-mapp, som byggflödet skriver, eller i miljövariabeln
+// FEELFINE_SHOT. Visar exempeldata utan Firebase.
+final String shotMode = _readShotMode();
+
+String _readShotMode() {
+  if (!kDebugMode) return '';
+  final env = Platform.environment['FEELFINE_SHOT'] ?? '';
+  if (env.isNotEmpty) return env;
+  try {
+    return File('${Directory.systemTemp.path}/feelfine_shot.txt')
+        .readAsStringSync()
+        .trim();
+  } catch (_) {
+    return '';
+  }
+}
 
 Map<String, dynamic> shotData({required bool checkedIn}) => {
       'deadline': 540,
