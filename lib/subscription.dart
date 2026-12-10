@@ -279,6 +279,23 @@ Future<void> openPlaySubscriptions() async {
   }
 }
 
+/// Apples standardvillkor (EULA) gäller för prenumerationen i App Store.
+const termsUrl = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+
+/// Integritetspolicyn på appens språk (engelska heter privacy.html).
+String privacyUrl() {
+  final l = appLang.value;
+  return 'https://feelfine-acf3d.web.app/${l == 'en' ? 'privacy' : 'privacy-$l'}.html';
+}
+
+Future<void> _open(String url) async {
+  try {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  } catch (e) {
+    debugPrint('Could not open $url: $e');
+  }
+}
+
 void openSubscriptionScreen(BuildContext context) {
   Navigator.push(
     context,
@@ -440,6 +457,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   Text(_statusText(context, info, now),
                       style: const TextStyle(fontSize: 16)),
                   const SizedBox(height: 16),
+                  if (defaultTargetPlatform == TargetPlatform.iOS) ...[
+                    Text(tr('sub_name'),
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 4),
+                  ],
                   Text(tr('sub_price', {'price': price})),
                   const SizedBox(height: 24),
                   ValueListenableBuilder<bool>(
@@ -482,6 +504,23 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   ),
                   const SizedBox(height: 24),
                   Text(tr('sub_info'), style: const TextStyle(fontSize: 12)),
+                  if (defaultTargetPlatform == TargetPlatform.iOS) ...[
+                    const SizedBox(height: 16),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      children: [
+                        TextButton(
+                          onPressed: () => _open(termsUrl),
+                          child: Text(tr('sub_terms')),
+                        ),
+                        TextButton(
+                          onPressed: () => _open(privacyUrl()),
+                          child: Text(tr('sub_privacy')),
+                        ),
+                      ],
+                    ),
+                  ],
                   aiNoteWidget(),
                 ],
               ),

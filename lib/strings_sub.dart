@@ -1,6 +1,9 @@
 // v5: texter för prenumerationen.
 const Map<String, Map<String, String>> subStrings = {
   'en': {
+    'sub_name': "FEEL/FINE – yearly subscription (1 year, renews automatically)",
+    'sub_terms': "Terms of Use (EULA)",
+    'sub_privacy': "Privacy Policy",
     "update_ready": "A new version of FEEL/FINE has been downloaded.",
     "update_restart": "Restart",
     "sub_title": "Subscription",
@@ -34,6 +37,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Monitoring is paused. Your recipients do not receive any warnings.",
   },
   'sv': {
+    'sub_name': "FEEL/FINE – årsprenumeration (1 år, förnyas automatiskt)",
+    'sub_terms': "Användarvillkor (EULA)",
+    'sub_privacy': "Integritetspolicy",
     "update_ready": "En ny version av FEEL/FINE är nedladdad.",
     "update_restart": "Starta om",
     "sub_title": "Prenumeration",
@@ -67,6 +73,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Bevakningen är pausad. Dina mottagare får inga varningar.",
   },
   'fr': {
+    'sub_name': "FEEL/FINE – abonnement annuel (1 an, renouvellement automatique)",
+    'sub_terms': "Conditions d'utilisation (EULA)",
+    'sub_privacy': "Politique de confidentialité",
     "update_ready": "Une nouvelle version de FEEL/FINE a été téléchargée.",
     "update_restart": "Redémarrer",
     "sub_title": "Abonnement",
@@ -100,6 +109,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "La surveillance est suspendue. Vos destinataires ne reçoivent aucune alerte.",
   },
   'es': {
+    'sub_name': "FEEL/FINE – suscripción anual (1 año, se renueva automáticamente)",
+    'sub_terms': "Condiciones de uso (EULA)",
+    'sub_privacy': "Política de privacidad",
     "update_ready": "Se ha descargado una nueva versión de FEEL/FINE.",
     "update_restart": "Reiniciar",
     "sub_title": "Suscripción",
@@ -133,6 +145,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "La supervisión está pausada. Tus destinatarios no reciben avisos.",
   },
   'de': {
+    'sub_name': "FEEL/FINE – Jahresabo (1 Jahr, verlängert sich automatisch)",
+    'sub_terms': "Nutzungsbedingungen (EULA)",
+    'sub_privacy': "Datenschutzerklärung",
     "update_ready": "Eine neue Version von FEEL/FINE wurde heruntergeladen.",
     "update_restart": "Neu starten",
     "sub_title": "Abo",
@@ -166,6 +181,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Die Überwachung ist pausiert. Deine Empfänger erhalten keine Warnungen.",
   },
   'pl': {
+    'sub_name': "FEEL/FINE – subskrypcja roczna (1 rok, odnawia się automatycznie)",
+    'sub_terms': "Warunki korzystania (EULA)",
+    'sub_privacy': "Polityka prywatności",
     "update_ready": "Pobrano nową wersję FEEL/FINE.",
     "update_restart": "Uruchom ponownie",
     "sub_title": "Subskrypcja",
@@ -199,6 +217,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Monitorowanie jest wstrzymane. Twoi odbiorcy nie otrzymują alertów.",
   },
   'da': {
+    'sub_name': "FEEL/FINE – årsabonnement (1 år, fornyes automatisk)",
+    'sub_terms': "Brugsvilkår (EULA)",
+    'sub_privacy': "Privatlivspolitik",
     "update_ready": "En ny version af FEEL/FINE er downloadet.",
     "update_restart": "Genstart",
     "sub_title": "Abonnement",
@@ -232,6 +253,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Overvågningen er sat på pause. Dine modtagere får ingen advarsler.",
   },
   'no': {
+    'sub_name': "FEEL/FINE – årsabonnement (1 år, fornyes automatisk)",
+    'sub_terms': "Bruksvilkår (EULA)",
+    'sub_privacy': "Personvernerklæring",
     "update_ready": "En ny versjon av FEEL/FINE er lastet ned.",
     "update_restart": "Start på nytt",
     "sub_title": "Abonnement",
@@ -265,6 +289,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Overvåkingen er satt på pause. Mottakerne dine får ingen varsler.",
   },
   'fi': {
+    'sub_name': "FEEL/FINE – vuositilaus (1 vuosi, uusiutuu automaattisesti)",
+    'sub_terms': "Käyttöehdot (EULA)",
+    'sub_privacy': "Tietosuojakäytäntö",
     "update_ready": "FEEL/FINE-sovelluksen uusi versio on ladattu.",
     "update_restart": "Käynnistä uudelleen",
     "sub_title": "Tilaus",
@@ -298,6 +325,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Seuranta on keskeytetty. Vastaanottajasi eivät saa varoituksia.",
   },
   'pt': {
+    'sub_name': "FEEL/FINE – assinatura anual (1 ano, renovação automática)",
+    'sub_terms': "Termos de uso (EULA)",
+    'sub_privacy': "Política de privacidade",
     "update_ready": "Foi transferida uma nova versão do FEEL/FINE.",
     "update_restart": "Reiniciar",
     "sub_title": "Subscrição",
@@ -331,6 +361,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "A monitorização está pausada. Os seus destinatários não recebem alertas.",
   },
   'it': {
+    'sub_name': "FEEL/FINE – abbonamento annuale (1 anno, rinnovo automatico)",
+    'sub_terms': "Termini d'uso (EULA)",
+    'sub_privacy': "Informativa sulla privacy",
     "update_ready": "È stata scaricata una nuova versione di FEEL/FINE.",
     "update_restart": "Riavvia",
     "sub_title": "Abbonamento",
@@ -364,6 +397,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Il monitoraggio è sospeso. I tuoi destinatari non ricevono avvisi.",
   },
   'uk': {
+    'sub_name': "FEEL/FINE – річна підписка (1 рік, поновлюється автоматично)",
+    'sub_terms': "Умови використання (EULA)",
+    'sub_privacy': "Політика конфіденційності",
     "update_ready": "Завантажено нову версію FEEL/FINE.",
     "update_restart": "Перезапустити",
     "sub_title": "Підписка",
@@ -397,6 +433,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "Нагляд призупинено. Ваші отримувачі не отримують попереджень.",
   },
   'ja': {
+    'sub_name': "FEEL/FINE – 年間サブスクリプション（1年、自動更新）",
+    'sub_terms': "利用規約（EULA）",
+    'sub_privacy': "プライバシーポリシー",
     "update_ready": "FEEL/FINE の新しいバージョンをダウンロードしました。",
     "update_restart": "再起動",
     "sub_title": "サブスクリプション",
@@ -430,6 +469,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "見守りは一時停止中です。受信者には警告が届きません。",
   },
   'zh': {
+    'sub_name': "FEEL/FINE – 年度订阅（1年，自动续订）",
+    'sub_terms': "使用条款（EULA）",
+    'sub_privacy': "隐私政策",
     "update_ready": "FEEL/FINE 新版本已下载。",
     "update_restart": "重新启动",
     "sub_title": "订阅",
@@ -463,6 +505,9 @@ const Map<String, Map<String, String>> subStrings = {
     "banner_idle": "守护已暂停。你的接收人不会收到警告。",
   },
   'zh-TW': {
+    'sub_name': "FEEL/FINE – 年度訂閱（1年，自動續訂）",
+    'sub_terms': "使用條款（EULA）",
+    'sub_privacy': "隱私權政策",
     "update_ready": "FEEL/FINE 新版本已下載。",
     "update_restart": "重新啟動",
     "sub_title": "訂閱",
